@@ -1,0 +1,2010 @@
+/*
+  Styles for sql-made-easy.html only (45 SQL interview questions). Every class starts with "sq-"
+  so nothing clashes with the other posts.
+
+  Everything works without JavaScript:
+  - JOIN explorer: hidden radio buttons + :checked ~ selectors
+  - Quiz: radio buttons + CSS counters for the score
+  - Interview answers: <details>
+  - Animations: @keyframes. Each figure has its own section below.
+*/
+
+
+/* ---------- colors ---------- */
+
+.post {
+  --line: #333;
+  --muted: #777;
+  --bright: #eee;
+  --panel: #19191b;
+  --node: #232325;
+  --left: #8fb8ec;
+  --right: #f2b880;
+  --both: #9bd59b;
+  --bad: #e07a7a;
+  --violet: #c3a6f0;
+}
+
+
+/* ---------- shared pieces ---------- */
+
+.sq-viz {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.post .sq-viz p {
+  margin: 0;
+}
+
+.post .sq-viz .sq-cap {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* "Like:" analogy line */
+.post .sq-like {
+  padding: 8px 12px;
+  border-left: 2px solid var(--right);
+  background: var(--panel);
+}
+
+.post .sq-like b {
+  color: var(--right);
+}
+
+/* "Remember" line */
+.post .sq-remember {
+  padding: 8px 12px;
+  border-left: 2px solid var(--both);
+  background: var(--panel);
+  color: var(--bright);
+  font-size: 13px;
+}
+
+.post .sq-remember::before {
+  content: "→ ";
+  color: var(--both);
+}
+
+/* small tables used inside the figures */
+.post .sq-tbl {
+  width: auto;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.post .sq-tbl th,
+.post .sq-tbl td {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.post .sq-tbl caption {
+  padding-bottom: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.post .sq-null {
+  color: var(--bad);
+  font-style: italic;
+}
+
+.post .sq-good { color: var(--both); }
+.post .sq-bad { color: var(--bad); }
+
+/* small rounded label */
+.sq-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--node);
+  color: var(--bright);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* department colors used across the figures */
+.cse { --c: var(--left); }
+.eee { --c: var(--right); }
+.bba { --c: var(--violet); }
+
+.sq-chip.cse,
+.sq-chip.eee,
+.sq-chip.bba {
+  border-color: var(--c);
+  color: var(--c);
+}
+
+/* fade in at --d, stay, then all hide before the 10s loop restarts */
+.sq-in {
+  animation: sq-in 10s var(--d, 0s) infinite both;
+}
+
+@keyframes sq-in {
+  0% { opacity: 0; transform: translateY(5px); }
+  4%, 70% { opacity: 1; transform: none; }
+  74%, 100% { opacity: 0; }
+}
+
+/* captions stacked on top of each other that take turns */
+.sq-says {
+  display: grid;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--right);
+  background: var(--node);
+}
+
+.post .sq-says p {
+  grid-area: 1 / 1;
+  align-self: center;
+  color: var(--bright);
+  font-size: 12px;
+}
+
+.sq-says b {
+  color: var(--right);
+}
+
+
+/* ---------- 1. how a query runs (12.6s loop, 7 steps of 1.8s) ---------- */
+
+.sq-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sq-op {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 76px;
+  padding: 8px 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--node);
+  color: var(--bright);
+  font-size: 12px;
+  animation: sq-op 12.6s calc((var(--r) - 1) * 1.8s) infinite both;
+}
+
+/* the run-order number in the corner */
+.sq-op b {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--right);
+  color: #1c1c1e;
+  font-size: 10px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.sq-op small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@keyframes sq-op {
+  0% { border-color: var(--line); box-shadow: none; transform: none; }
+  1%, 13% { border-color: var(--right); box-shadow: 0 0 12px rgb(242 184 128 / 0.45); transform: translateY(-3px); }
+  14.3%, 100% { border-color: var(--line); box-shadow: none; transform: none; }
+}
+
+.sq-says.order p {
+  animation: sq-say7 12.6s calc((var(--r) - 1) * 1.8s) infinite both;
+}
+
+@keyframes sq-say7 {
+  0% { opacity: 0; }
+  1%, 13.5% { opacity: 1; }
+  14.3%, 100% { opacity: 0; }
+}
+
+
+/* ---------- 2. WHERE filters rows ---------- */
+
+.sq-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sq-filter .sq-chip {
+  animation: sq-keep 8s infinite both;
+}
+
+.sq-filter .sq-chip.out {
+  animation-name: sq-drop;
+}
+
+@keyframes sq-keep {
+  0%, 30% { border-color: var(--line); color: var(--bright); }
+  36%, 90% { border-color: var(--both); color: var(--both); }
+  96%, 100% { border-color: var(--line); color: var(--bright); }
+}
+
+@keyframes sq-drop {
+  0%, 30% { opacity: 1; transform: none; border-color: var(--line); color: var(--bright); text-decoration: none; }
+  34% { border-color: var(--bad); color: var(--bad); transform: none; text-decoration: none; }
+  44%, 90% { opacity: 0.2; transform: translateY(14px); text-decoration: line-through; border-color: var(--bad); color: var(--bad); }
+  96%, 100% { opacity: 1; transform: none; }
+}
+
+/* the "gate" line the rows pass through */
+.sq-gate {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--right);
+  color: var(--right);
+  font-size: 11px;
+}
+
+
+/* ---------- 3. GROUP BY: rows → baskets → one row per basket ---------- */
+
+.sq-layers {
+  display: grid;
+}
+
+.sq-layers > * {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.sq-l1 { animation: sq-l1 10s infinite both; }
+.sq-l2 { animation: sq-l2 10s infinite both; }
+.sq-l3 { animation: sq-l3 10s infinite both; }
+
+@keyframes sq-l1 {
+  0%, 28% { opacity: 1; }
+  32%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes sq-l2 {
+  0%, 31% { opacity: 0; }
+  34%, 63% { opacity: 1; }
+  67%, 100% { opacity: 0; }
+}
+
+@keyframes sq-l3 {
+  0%, 66% { opacity: 0; transform: scale(0.95); }
+  70%, 95% { opacity: 1; transform: none; }
+  99%, 100% { opacity: 0; }
+}
+
+.sq-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sq-baskets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sq-basket {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 96px;
+  padding: 8px;
+  border: 1px dashed var(--c);
+  border-radius: 0 0 10px 10px;
+}
+
+.sq-basket > small {
+  color: var(--c);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* chips drop into their basket one after another */
+.sq-basket .sq-chip {
+  animation: sq-fall 10s calc(var(--i) * 0.15s) infinite both;
+}
+
+@keyframes sq-fall {
+  0%, 31% { opacity: 0; transform: translateY(-18px); }
+  36%, 63% { opacity: 1; transform: none; }
+  67%, 100% { opacity: 0; }
+}
+
+.sq-sum {
+  display: grid;
+  gap: 6px;
+}
+
+.sq-sum .sq-chip {
+  justify-self: start;
+}
+
+.sq-sum .sq-chip em {
+  color: var(--muted);
+  font-style: normal;
+}
+
+
+/* ---------- 4. HAVING: groups get checked after grouping ---------- */
+
+.sq-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sq-groups .sq-chip {
+  animation: sq-keep 8s infinite both;
+}
+
+.sq-groups .sq-chip.out {
+  animation-name: sq-drop;
+}
+
+
+/* ---------- 5. ORDER BY + LIMIT: bars sort, then get cut ---------- */
+
+.sq-sort {
+  position: relative;
+  height: 156px;
+}
+
+.sq-bar {
+  position: absolute;
+  left: 0;
+  top: calc(var(--a) * 26px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: calc(var(--s) * 4.5px);
+  min-width: 120px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--right) 35%, transparent);
+  color: var(--bright);
+  font-size: 11px;
+  animation: sq-move 10s infinite both;
+}
+
+@keyframes sq-move {
+  0%, 22% { top: calc(var(--a) * 26px); }
+  40%, 95% { top: calc(var(--b) * 26px); }
+  100% { top: calc(var(--a) * 26px); }
+}
+
+/* rows that fall below the LIMIT fade out */
+.sq-bar.cut {
+  animation:
+    sq-move 10s infinite both,
+    sq-cut 10s infinite both;
+}
+
+@keyframes sq-cut {
+  0%, 55% { opacity: 1; }
+  60%, 95% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+/* the LIMIT 3 line */
+.sq-limit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 75px;
+  border-top: 2px dashed var(--both);
+  color: var(--both);
+  font-size: 10px;
+  text-align: right;
+  animation: sq-limit 10s infinite both;
+}
+
+@keyframes sq-limit {
+  0%, 55% { opacity: 0; }
+  60%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.sq-says.sort p:nth-child(1) { animation: sq-p3a 10s infinite both; }
+.sq-says.sort p:nth-child(2) { animation: sq-p3b 10s infinite both; }
+.sq-says.sort p:nth-child(3) { animation: sq-p3c 10s infinite both; }
+
+@keyframes sq-p3a {
+  0%, 22% { opacity: 1; }
+  25%, 100% { opacity: 0; }
+}
+
+@keyframes sq-p3b {
+  0%, 22% { opacity: 0; }
+  25%, 55% { opacity: 1; }
+  58%, 100% { opacity: 0; }
+}
+
+@keyframes sq-p3c {
+  0%, 55% { opacity: 0; }
+  58%, 97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+
+/* ---------- 6. JOIN explorer ---------- */
+
+/* the radio buttons are hidden; the labels act as tabs */
+.sq-join > input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.sq-tabs label {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sq-tabs label:hover {
+  color: var(--bright);
+}
+
+#jt-inner:checked ~ .sq-tabs [for="jt-inner"],
+#jt-left:checked ~ .sq-tabs [for="jt-left"],
+#jt-right:checked ~ .sq-tabs [for="jt-right"],
+#jt-full:checked ~ .sq-tabs [for="jt-full"] {
+  border-color: var(--both);
+  background: rgb(155 213 155 / 0.15);
+  color: var(--bright);
+}
+
+.sq-join > input:focus-visible ~ .sq-tabs label {
+  outline: 1px dashed var(--muted);
+}
+
+.sq-stage {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Venn diagram: circle A (Students), circle B (Marks), and the
+   overlap drawn as a copy of B clipped inside A */
+.sq-venn {
+  position: relative;
+  width: 220px;
+  height: 150px;
+}
+
+.sq-circle {
+  position: absolute;
+  top: 6px;
+  box-sizing: border-box;
+  width: 120px;
+  height: 120px;
+  border: 2px solid;
+  border-radius: 50%;
+  transition: background 0.4s;
+}
+
+.sq-circle.a {
+  z-index: 1;
+  left: 10px;
+  border-color: var(--left);
+  overflow: hidden;
+}
+
+.sq-circle.b {
+  left: 90px;
+  border-color: var(--right);
+}
+
+.sq-both {
+  position: absolute;
+  top: -2px;
+  left: 78px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgb(155 213 155 / 0.75);
+}
+
+.sq-venn small {
+  position: absolute;
+  bottom: 0;
+  font-size: 11px;
+}
+
+.sq-venn small.l {
+  left: 22px;
+  color: var(--left);
+}
+
+.sq-venn small.r {
+  right: 0;
+  color: var(--right);
+}
+
+#jt-left:checked ~ .sq-stage .sq-circle.a,
+#jt-full:checked ~ .sq-stage .sq-circle.a {
+  background: rgb(143 184 236 / 0.45);
+}
+
+#jt-right:checked ~ .sq-stage .sq-circle.b,
+#jt-full:checked ~ .sq-stage .sq-circle.b {
+  background: rgb(242 184 128 / 0.45);
+}
+
+/* the SQL for the chosen JOIN */
+.sq-code {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #141415;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sq-code .kw {
+  color: var(--both);
+}
+
+.sq-code .j {
+  display: none;
+  color: var(--right);
+}
+
+#jt-inner:checked ~ .sq-stage .sq-code .j.inner,
+#jt-left:checked ~ .sq-stage .sq-code .j.left,
+#jt-right:checked ~ .sq-stage .sq-code .j.right,
+#jt-full:checked ~ .sq-stage .sq-code .j.full {
+  display: inline;
+}
+
+.post .sq-say {
+  color: var(--bright);
+}
+
+.sq-say span {
+  display: none;
+}
+
+#jt-inner:checked ~ .sq-stage .sq-say .inner,
+#jt-left:checked ~ .sq-stage .sq-say .left,
+#jt-right:checked ~ .sq-stage .sq-say .right,
+#jt-full:checked ~ .sq-stage .sq-say .full {
+  display: inline;
+}
+
+.sq-tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  margin-top: 18px;
+}
+
+.sq-arrow {
+  align-self: center;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* matching rows glow in pairs: 1 with 1, 2 with 2, then the
+   rows with no partner flash red */
+.sq-tbl tr.p1 td { animation: sq-p1 6s infinite; }
+.sq-tbl tr.p2 td { animation: sq-p2 6s infinite; }
+.sq-tbl tr.nm td { animation: sq-nm 6s infinite; }
+
+@keyframes sq-p1 {
+  0%, 4% { box-shadow: none; }
+  8%, 26% { box-shadow: inset 0 0 0 1px var(--both); color: var(--both); }
+  30%, 100% { box-shadow: none; }
+}
+
+@keyframes sq-p2 {
+  0%, 32% { box-shadow: none; }
+  36%, 56% { box-shadow: inset 0 0 0 1px var(--both); color: var(--both); }
+  60%, 100% { box-shadow: none; }
+}
+
+@keyframes sq-nm {
+  0%, 62% { box-shadow: none; }
+  66%, 90% { box-shadow: inset 0 0 0 1px var(--bad); color: var(--bad); }
+  94%, 100% { box-shadow: none; }
+}
+
+/* result rows: matched rows always, the others only for some JOINs */
+.sq-result tr.l,
+.sq-result tr.r {
+  display: none;
+}
+
+#jt-left:checked ~ .sq-tables .sq-result tr.l,
+#jt-full:checked ~ .sq-tables .sq-result tr.l,
+#jt-right:checked ~ .sq-tables .sq-result tr.r,
+#jt-full:checked ~ .sq-tables .sq-result tr.r {
+  display: table-row;
+}
+
+/* rows pop in each time you switch */
+.sq-result tbody tr {
+  animation: sq-row 0.5s both;
+}
+
+.sq-result tbody tr:nth-child(2) { animation-delay: 0.1s; }
+.sq-result tbody tr:nth-child(3) { animation-delay: 0.2s; }
+.sq-result tbody tr:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes sq-row {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* source rows that make it into the result get a colored edge */
+#jt-left:checked ~ .sq-tables tr.from-l td:first-child,
+#jt-full:checked ~ .sq-tables tr.from-l td:first-child {
+  border-left: 3px solid var(--left);
+}
+
+#jt-right:checked ~ .sq-tables tr.from-r td:first-child,
+#jt-full:checked ~ .sq-tables tr.from-r td:first-child {
+  border-left: 3px solid var(--right);
+}
+
+
+/* ---------- 7. subquery: the inner answer moves up ---------- */
+
+.sq-subq {
+  display: grid;
+  gap: 10px;
+}
+
+.sq-box {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #141415;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sq-box small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sq-box.inner {
+  margin-left: 24px;
+  border-style: dashed;
+  animation: sq-inner 10s infinite both;
+}
+
+@keyframes sq-inner {
+  0%, 8% { border-color: var(--line); }
+  12%, 40% { border-color: var(--right); box-shadow: 0 0 12px rgb(242 184 128 / 0.3); }
+  44%, 100% { border-color: var(--line); box-shadow: none; }
+}
+
+/* the inner result appears, then "moves" into the outer slot */
+.sq-val {
+  color: var(--right);
+  animation: sq-val 10s infinite both;
+}
+
+@keyframes sq-val {
+  0%, 18% { opacity: 0; transform: none; }
+  22%, 36% { opacity: 1; transform: none; }
+  44%, 100% { opacity: 0; transform: translateY(-20px); }
+}
+
+.sq-slot {
+  display: inline-grid;
+}
+
+.sq-slot > * {
+  grid-area: 1 / 1;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.sq-slot .q {
+  color: var(--muted);
+  animation: sq-slot-q 10s infinite both;
+}
+
+.sq-slot .v {
+  color: var(--right);
+  animation: sq-slot-v 10s infinite both;
+}
+
+@keyframes sq-slot-q {
+  0%, 42% { opacity: 1; }
+  45%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes sq-slot-v {
+  0%, 42% { opacity: 0; }
+  46%, 96% { opacity: 1; background: rgb(242 184 128 / 0.2); }
+  100% { opacity: 0; }
+}
+
+.sq-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.sq-names .sq-chip {
+  animation: sq-names 10s calc(var(--i) * 0.2s) infinite both;
+}
+
+@keyframes sq-names {
+  0%, 55% { opacity: 0; transform: scale(0.8); }
+  59%, 95% { opacity: 1; transform: none; }
+  99%, 100% { opacity: 0; }
+}
+
+
+/* ---------- 8. UNION vs UNION ALL ---------- */
+
+.sq-union {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sq-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sq-col > small {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sq-col .sq-chip {
+  align-self: flex-start;
+  animation: sq-in 10s calc(var(--i) * 0.25s) infinite both;
+}
+
+/* the repeated name flashes in both lists... */
+.sq-col .sq-chip.dup {
+  border-color: var(--right);
+  color: var(--right);
+}
+
+/* ...and UNION throws the second copy away */
+.sq-col .sq-chip.gone {
+  animation: sq-gone 10s infinite both;
+}
+
+@keyframes sq-gone {
+  0%, 10% { opacity: 0; }
+  14%, 34% { opacity: 1; transform: none; max-height: 30px; text-decoration: none; }
+  40% { opacity: 0.6; text-decoration: line-through; transform: translateX(20px); }
+  48%, 100% { opacity: 0; transform: translateX(40px); max-height: 0; padding-top: 0; padding-bottom: 0; border-width: 0; margin-top: -5px; }
+}
+
+
+/* ---------- 9. NULL ---------- */
+
+.sq-nulls {
+  display: grid;
+  gap: 8px;
+}
+
+.sq-eq {
+  display: grid;
+  grid-template-columns: minmax(150px, auto) 20px 1fr;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.sq-eq code {
+  justify-self: start;
+}
+
+.sq-eq b {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: normal;
+  animation: sq-in 10s var(--d) infinite both;
+}
+
+.sq-eq b.t { background: rgb(155 213 155 / 0.2); color: var(--both); }
+.sq-eq b.u { background: rgb(242 184 128 / 0.2); color: var(--right); }
+.sq-eq b.f { background: rgb(224 122 122 / 0.2); color: var(--bad); }
+
+
+/* ---------- 10. DELETE vs TRUNCATE vs DROP ---------- */
+
+.sq-three {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-around;
+}
+
+.sq-three > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sq-three code {
+  font-size: 11px;
+}
+
+/* the deleted rows / all rows / whole table disappear at 30% */
+.sq-tbl tr.del td {
+  animation: sq-del 9s infinite both;
+}
+
+@keyframes sq-del {
+  0%, 25% { opacity: 1; background: none; }
+  30% { opacity: 1; background: rgb(224 122 122 / 0.3); }
+  38%, 92% { opacity: 0.08; background: none; }
+  98%, 100% { opacity: 1; }
+}
+
+.sq-tbl.drop {
+  animation: sq-dropt 9s infinite both;
+}
+
+@keyframes sq-dropt {
+  0%, 25% { opacity: 1; transform: none; }
+  30% { opacity: 1; transform: rotate(-3deg); }
+  40%, 92% { opacity: 0; transform: translateY(30px) rotate(-8deg) scale(0.8); }
+  98%, 100% { opacity: 1; transform: none; }
+}
+
+.post .sq-three .sq-left {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+  animation: sq-left 9s infinite both;
+}
+
+@keyframes sq-left {
+  0%, 36% { opacity: 0; }
+  42%, 92% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+
+/* ---------- 11. index vs full scan ---------- */
+
+.sq-lane {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 11px;
+}
+
+.sq-lane > span:first-child {
+  color: var(--muted);
+}
+
+.sq-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+/* full scan: the checker visits every cell in order */
+.sq-cells i {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  font-style: normal;
+  line-height: 20px;
+  text-align: center;
+  animation: sq-scan 10s calc(var(--i) * 0.42s) infinite both;
+}
+
+@keyframes sq-scan {
+  0% { background: none; }
+  1%, 4% { background: rgb(242 184 128 / 0.4); color: var(--bright); }
+  5%, 100% { background: none; color: var(--muted); }
+}
+
+/* the row we are looking for */
+.sq-cells i.hit {
+  animation: sq-hit 10s infinite both;
+}
+
+@keyframes sq-hit {
+  0%, 37.5% { background: none; color: var(--muted); }
+  38%, 90% { background: rgb(155 213 155 / 0.5); color: var(--bright); }
+  95%, 100% { background: none; }
+}
+
+/* index: three jumps down a tree */
+.sq-tree {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sq-tree .sq-chip {
+  animation: sq-jump 10s var(--d) infinite both;
+}
+
+.sq-tree > i {
+  color: var(--muted);
+  font-style: normal;
+}
+
+@keyframes sq-jump {
+  0% { border-color: var(--line); background: var(--node); }
+  2%, 80% { border-color: var(--both); background: rgb(155 213 155 / 0.18); }
+  85%, 100% { border-color: var(--line); background: var(--node); }
+}
+
+.sq-count {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  animation: sq-count 10s var(--d) infinite both;
+}
+
+/* the full-scan total shows after the last cell is checked */
+.sq-count.late {
+  animation: sq-late 10s infinite both;
+}
+
+@keyframes sq-late {
+  0%, 50% { opacity: 0; }
+  53%, 92% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes sq-count {
+  0% { opacity: 0; }
+  2%, 80% { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+
+/* ---------- 12. transaction: all or nothing ---------- */
+
+.sq-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  align-items: center;
+}
+
+.sq-acct {
+  min-width: 110px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--node);
+  text-align: center;
+}
+
+.sq-acct small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sq-money {
+  display: inline-grid;
+  font-size: 18px;
+}
+
+.sq-money > * {
+  grid-area: 1 / 1;
+}
+
+/* Rahim: 500 → 400 → back to 500 (crash) → 400 (commit) */
+.sq-money .r500 { animation: sq-r500 12s infinite both; }
+.sq-money .r400 { animation: sq-r400 12s infinite both; color: var(--right); }
+.sq-money .k300 { animation: sq-k300 12s infinite both; }
+.sq-money .k400 { animation: sq-k400 12s infinite both; color: var(--both); }
+
+@keyframes sq-r500 {
+  0%, 10% { opacity: 1; }
+  12%, 30% { opacity: 0; }
+  32%, 58% { opacity: 1; }
+  60%, 96% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes sq-r400 {
+  0%, 10% { opacity: 0; }
+  12%, 30% { opacity: 1; }
+  32%, 58% { opacity: 0; }
+  60%, 96% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes sq-k300 {
+  0%, 70% { opacity: 1; }
+  72%, 96% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes sq-k400 {
+  0%, 70% { opacity: 0; }
+  72%, 96% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+.sq-wire {
+  color: var(--muted);
+  font-size: 20px;
+}
+
+/* the crash flash and the final stamps */
+.sq-acct.crash {
+  animation: sq-crash 12s infinite both;
+}
+
+@keyframes sq-crash {
+  0%, 21% { border-color: var(--line); box-shadow: none; }
+  22%, 28% { border-color: var(--bad); box-shadow: 0 0 16px var(--bad); }
+  30%, 80% { border-color: var(--line); box-shadow: none; }
+  82%, 96% { border-color: var(--both); box-shadow: 0 0 12px rgb(155 213 155 / 0.4); }
+  98%, 100% { border-color: var(--line); box-shadow: none; }
+}
+
+.sq-acct.k {
+  animation: sq-commit 12s infinite both;
+}
+
+@keyframes sq-commit {
+  0%, 80% { border-color: var(--line); box-shadow: none; }
+  82%, 96% { border-color: var(--both); box-shadow: 0 0 12px rgb(155 213 155 / 0.4); }
+  98%, 100% { border-color: var(--line); box-shadow: none; }
+}
+
+.sq-says.bank p:nth-child(1) { animation: sq-b1 12s infinite both; }
+.sq-says.bank p:nth-child(2) { animation: sq-b2 12s infinite both; }
+.sq-says.bank p:nth-child(3) { animation: sq-b3 12s infinite both; }
+.sq-says.bank p:nth-child(4) { animation: sq-b4 12s infinite both; }
+.sq-says.bank p:nth-child(5) { animation: sq-b5 12s infinite both; }
+
+@keyframes sq-b1 { 0%, 20% { opacity: 1; } 22%, 100% { opacity: 0; } }
+@keyframes sq-b2 { 0%, 20% { opacity: 0; } 22%, 29% { opacity: 1; } 31%, 100% { opacity: 0; } }
+@keyframes sq-b3 { 0%, 29% { opacity: 0; } 31%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes sq-b4 { 0%, 48% { opacity: 0; } 50%, 80% { opacity: 1; } 82%, 100% { opacity: 0; } }
+@keyframes sq-b5 { 0%, 80% { opacity: 0; } 82%, 98% { opacity: 1; } 100% { opacity: 0; } }
+
+
+/* ---------- 13. window functions: three ways to number ---------- */
+
+.post .sq-rank td.n {
+  text-align: center;
+  animation: sq-in 10s var(--d) infinite both;
+}
+
+.post .sq-rank td.tie {
+  color: var(--right);
+}
+
+
+/* ---------- 14. normalization: before → after tables ---------- */
+
+.sq-morph {
+  display: grid;
+  min-height: 150px;
+}
+
+.sq-before,
+.sq-after {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.sq-before {
+  justify-self: center;
+  animation: sq-before 10s infinite both;
+}
+
+@keyframes sq-before {
+  0%, 42% { opacity: 1; transform: none; }
+  48%, 94% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: none; }
+}
+
+.sq-after {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.sq-after > * {
+  animation: sq-after 10s calc(var(--i, 0) * 0.3s) infinite both;
+}
+
+@keyframes sq-after {
+  0%, 46% { opacity: 0; transform: translateY(14px); }
+  52%, 92% { opacity: 1; transform: none; }
+  97%, 100% { opacity: 0; }
+}
+
+.sq-stepbar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sq-stepbar span:first-child {
+  animation: sq-step-a 10s infinite both;
+}
+
+.sq-stepbar span:last-child {
+  animation: sq-step-b 10s infinite both;
+}
+
+@keyframes sq-step-a {
+  0%, 42% { color: var(--bad); }
+  48%, 100% { color: var(--muted); }
+}
+
+@keyframes sq-step-b {
+  0%, 46% { color: var(--muted); }
+  52%, 94% { color: var(--both); }
+  100% { color: var(--muted); }
+}
+
+/* colors that show which column belongs with which key */
+.post .sq-tbl .k1 { color: var(--left); }
+.post .sq-tbl .k2 { color: var(--right); }
+.post .sq-tbl .k3 { color: var(--violet); }
+
+/* cells that repeat the same fact flash red */
+.sq-dup {
+  animation: sq-dup 10s infinite both;
+}
+
+@keyframes sq-dup {
+  0%, 8% { background: none; }
+  12%, 38% { background: rgb(224 122 122 / 0.25); }
+  42%, 100% { background: none; }
+}
+
+.post .sq-dep {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  animation: sq-dep 10s var(--d, 0s) infinite both;
+}
+
+@keyframes sq-dep {
+  0%, 10% { opacity: 0; }
+  14%, 42% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
+.sq-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.sq-chain span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  animation: sq-link 10s calc(var(--i) * 0.8s) infinite both;
+}
+
+.sq-chain i {
+  color: var(--muted);
+  font-style: normal;
+}
+
+@keyframes sq-link {
+  0%, 10% { border-color: var(--line); color: inherit; }
+  13%, 30% { border-color: var(--right); color: var(--right); }
+  34%, 100% { border-color: var(--line); color: inherit; }
+}
+
+/* update problem: one copy changes, the other doesn't */
+.sq-swap {
+  display: inline-grid;
+}
+
+.sq-swap > * {
+  grid-area: 1 / 1;
+}
+
+.sq-swap .old {
+  animation: sq-old 10s infinite both;
+}
+
+.sq-swap .new {
+  color: var(--bad);
+  animation: sq-new 10s infinite both;
+}
+
+@keyframes sq-old {
+  0%, 50% { opacity: 1; }
+  54%, 94% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes sq-new {
+  0%, 50% { opacity: 0; }
+  54%, 94% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+.post .sq-warn {
+  margin-top: 10px;
+  color: var(--bad);
+  font-size: 12px;
+  animation: sq-new 10s infinite both;
+}
+
+
+/* ---------- interview questions ---------- */
+
+.post .sq-topic {
+  margin: 24px 0 8px;
+  color: var(--right);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sq-qa details {
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.sq-qa summary {
+  padding: 10px 14px;
+  color: var(--bright);
+  cursor: pointer;
+  list-style: none;
+}
+
+.sq-qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.sq-qa summary::before {
+  content: "+";
+  display: inline-block;
+  width: 18px;
+  color: var(--both);
+}
+
+.sq-qa details[open] summary::before {
+  content: "−";
+}
+
+/* the site-wide summary " +" / " -" marks are not needed here */
+.sq-qa summary::after {
+  content: none;
+}
+
+.sq-qa details > div {
+  padding: 0 14px 12px 32px;
+  animation: sq-open 0.3s both;
+}
+
+@keyframes sq-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+
+/* ---------- quiz with a CSS score ---------- */
+
+.sq-quiz {
+  counter-reset: score answered;
+}
+
+.sq-q {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.post .sq-q > p:first-child {
+  margin: 0 0 8px;
+  color: var(--bright);
+}
+
+.sq-q input {
+  position: absolute;
+  opacity: 0;
+}
+
+.sq-q label {
+  display: block;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #bbb;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sq-q label:hover {
+  border-color: var(--muted);
+}
+
+.sq-q input:focus-visible + label {
+  outline: 1px dashed var(--muted);
+}
+
+.sq-q input.ok:checked {
+  counter-increment: score answered;
+}
+
+.sq-q input.no:checked {
+  counter-increment: answered;
+}
+
+.sq-q input.ok:checked + label {
+  border-color: var(--both);
+  background: rgb(155 213 155 / 0.12);
+  color: var(--both);
+}
+
+.sq-q input.ok:checked + label::after {
+  content: "  ✓ correct";
+}
+
+.sq-q input.no:checked + label {
+  border-color: var(--bad);
+  background: rgb(224 122 122 / 0.12);
+  color: var(--bad);
+}
+
+.sq-q input.no:checked + label::after {
+  content: "  ✗ not this one";
+}
+
+/* the explanation shows once any option is picked */
+.post .sq-why {
+  display: none;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sq-q input:checked ~ .sq-why {
+  display: block;
+  animation: sq-open 0.3s both;
+}
+
+.sq-score {
+  position: sticky;
+  bottom: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--both);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--bright);
+  text-align: center;
+}
+
+.sq-score::after {
+  content: "answered " counter(answered) " of 10 · correct " counter(score);
+}
+
+
+/* ---------- table of contents and author box ---------- */
+
+.toc {
+  margin: 24px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.post .toc p {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.post .toc ol {
+  margin: 0;
+  padding-left: 26px;
+  columns: 2;
+  column-gap: 24px;
+  font-size: 13px;
+}
+
+.post .toc li {
+  break-inside: avoid;
+}
+
+.post .toc a {
+  border-bottom: none;
+}
+
+.post h2[id],
+.post h3[id] {
+  scroll-margin-top: 20px;
+}
+
+.author {
+  margin: 48px 0 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--bright);
+  background: var(--panel);
+}
+
+.post .author p {
+  margin: 0;
+  font-size: 13px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ---------- phones ---------- */
+
+@media (max-width: 560px) {
+  .post .toc ol {
+    columns: 1;
+  }
+
+  .sq-stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .sq-stage > div:last-child {
+    justify-self: stretch;
+  }
+
+  .sq-tables {
+    justify-content: center;
+  }
+
+  .sq-arrow {
+    width: 100%;
+    text-align: center;
+    transform: rotate(90deg);
+  }
+
+  .sq-op {
+    min-width: 64px;
+  }
+
+  .sq-lane {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .sq-eq {
+    grid-template-columns: 1fr 16px auto;
+  }
+
+  .post .sq-tbl th,
+  .post .sq-tbl td {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+}
+
+
+/* ---------- people who turned off motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-viz *,
+  .sq-qa *,
+  .sq-quiz * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* show the finished picture of each figure */
+  .sq-before,
+  .sq-l1,
+  .sq-l2,
+  .sq-says p:not(:last-child),
+  .sq-slot .q,
+  .sq-val,
+  .sq-money .r500,
+  .sq-money .k300,
+  .sq-col .sq-chip.gone,
+  .sq-filter .sq-chip.out,
+  .sq-groups .sq-chip.out {
+    display: none;
+  }
+
+  .sq-bar {
+    top: calc(var(--b) * 26px);
+  }
+}
+
+
+/* ================= animations for the 45 questions ================= */
+
+/* Q9: picked columns light up, the others fade */
+.post .sq-tbl .pk {
+  animation: sq-pk 8s infinite both;
+}
+
+.post .sq-tbl .dm {
+  animation: sq-dm 8s infinite both;
+}
+
+@keyframes sq-pk {
+  0%, 20% { background: none; }
+  26%, 90% { background: rgb(155 213 155 / 0.18); color: var(--both); }
+  96%, 100% { background: none; }
+}
+
+@keyframes sq-dm {
+  0%, 20% { opacity: 1; }
+  26%, 90% { opacity: 0.2; }
+  96%, 100% { opacity: 1; }
+}
+
+/* Q10: DISTINCT drops the repeats */
+.sq-distinct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sq-distinct .sq-chip.rep {
+  animation: sq-rep 8s infinite both;
+}
+
+@keyframes sq-rep {
+  0%, 25% { opacity: 1; transform: none; background: var(--node); text-decoration: none; }
+  30% { opacity: 1; background: rgb(224 122 122 / 0.3); text-decoration: none; }
+  40%, 90% { opacity: 0.12; transform: translateY(12px); text-decoration: line-through; }
+  96%, 100% { opacity: 1; transform: none; }
+}
+
+/* Q14-15: INSERT a row, UPDATE a cell, DELETE a row */
+.sq-tbl tr.ins td {
+  animation: sq-ins 10s infinite both;
+}
+
+@keyframes sq-ins {
+  0%, 6% { opacity: 0; transform: translateX(-20px); }
+  10% { opacity: 1; transform: none; background: rgb(155 213 155 / 0.3); }
+  20%, 96% { opacity: 1; background: none; }
+  100% { opacity: 0; }
+}
+
+.sq-upd .old { animation: sq-upd-old 10s infinite both; }
+.sq-upd .new { animation: sq-upd-new 10s infinite both; color: var(--right); }
+
+@keyframes sq-upd-old {
+  0%, 32% { opacity: 1; }
+  35%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes sq-upd-new {
+  0%, 32% { opacity: 0; }
+  35%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.sq-tbl tr.rm td {
+  animation: sq-rm 10s infinite both;
+}
+
+@keyframes sq-rm {
+  0%, 60% { opacity: 1; background: none; text-decoration: none; }
+  63% { background: rgb(224 122 122 / 0.35); text-decoration: none; }
+  70%, 96% { opacity: 0.12; text-decoration: line-through; }
+  100% { opacity: 1; }
+}
+
+/* Q17 and others: values that pop in one after another */
+.sq-pops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sq-pops .sq-chip {
+  animation: sq-in 10s calc(var(--i) * 0.35s) infinite both;
+}
+
+.sq-pops .sq-chip b {
+  color: var(--both);
+  font-weight: normal;
+}
+
+/* Q19: ticks next to each counted value */
+.sq-tick {
+  display: inline-block;
+  width: 16px;
+  margin-left: 6px;
+  animation: sq-in 10s calc(var(--i) * 0.4s) infinite both;
+}
+
+/* Q29: CASE WHEN labels */
+.post .sq-tbl td.lab {
+  animation: sq-in 10s calc(var(--i) * 0.3s) infinite both;
+}
+
+.lab.hi { color: var(--both); }
+.lab.mid { color: var(--right); }
+.lab.lo { color: var(--bad); }
+
+/* Q31: CTE, the named step runs first, then the main query reads it */
+.sq-box.main {
+  animation: sq-main 10s infinite both;
+}
+
+@keyframes sq-main {
+  0%, 44% { border-color: var(--line); box-shadow: none; }
+  48%, 90% { border-color: var(--both); box-shadow: 0 0 12px rgb(155 213 155 / 0.3); }
+  95%, 100% { border-color: var(--line); box-shadow: none; }
+}
+
+.sq-box b {
+  color: var(--right);
+  font-weight: normal;
+}
+
+/* Q32: recursive CTE, each row is built from the one before */
+.sq-recur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sq-recur > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: sq-in 10s calc(var(--i) * 0.45s) infinite both;
+}
+
+.sq-recur small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sq-recur i {
+  color: var(--right);
+  font-size: 11px;
+  font-style: normal;
+}
+
+/* Q35: PARTITION BY, rank restarts in each dept */
+.post .sq-tbl tr.cut td {
+  border-top: 2px solid var(--muted);
+}
+
+.post .sq-tbl td.rk {
+  color: var(--right);
+  text-align: center;
+  animation: sq-in 10s var(--d) infinite both;
+}
+
+/* Q39: duplicate rows get numbered, copies get deleted */
+.post .sq-tbl td.rn {
+  text-align: center;
+  animation: sq-in 10s var(--d) infinite both;
+}
+
+.post .sq-tbl td.rn.two {
+  color: var(--bad);
+}
+
+.sq-tbl tr.copy td {
+  animation: sq-copy 10s infinite both;
+}
+
+@keyframes sq-copy {
+  0%, 40% { opacity: 1; background: none; text-decoration: none; }
+  44% { background: rgb(224 122 122 / 0.3); text-decoration: none; }
+  52%, 92% { opacity: 0.15; text-decoration: line-through; }
+  97%, 100% { opacity: 1; }
+}
+
+/* Q40: each row is compared with its own dept average */
+.sq-avgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sq-avgs .sq-chip {
+  animation: sq-in 10s calc(var(--i) * 0.3s) infinite both;
+}
+
+.sq-tbl tr.above td {
+  animation: sq-above 10s infinite both;
+}
+
+@keyframes sq-above {
+  0%, 40% { background: none; color: inherit; }
+  45%, 90% { background: rgb(155 213 155 / 0.18); color: var(--both); }
+  95%, 100% { background: none; }
+}
+
+.sq-tbl tr.below td {
+  animation: sq-below 10s infinite both;
+}
+
+@keyframes sq-below {
+  0%, 40% { opacity: 1; }
+  45%, 90% { opacity: 0.3; }
+  95%, 100% { opacity: 1; }
+}
+
+/* level headings */
+.post .sq-level {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #1c1c1e;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.sq-level.l1 { background: var(--both); }
+.sq-level.l2 { background: var(--right); }
+.sq-level.l3 { background: var(--bad); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-upd .old,
+  .sq-distinct .sq-chip.rep {
+    display: none;
+  }
+}
+
+
+/* ================= JOIN builder: rows pair up, results appear ================= */
+
+/* a source row glows at --d, the moment its result row appears */
+.sq-jb tr.src td {
+  animation: sq-src 10s var(--d) infinite both;
+}
+
+.sq-jb tr.src.long td {
+  animation-name: sq-src-long;
+}
+
+@keyframes sq-src {
+  0% { background: none; }
+  2%, 9% { background: rgb(155 213 155 / 0.25); color: var(--both); }
+  12%, 100% { background: none; }
+}
+
+/* stays lit longer, for a row that matches several others */
+@keyframes sq-src-long {
+  0% { background: none; }
+  2%, 24% { background: rgb(155 213 155 / 0.25); color: var(--both); }
+  27%, 100% { background: none; }
+}
+
+/* rows that find no partner fade out once the result is built */
+.sq-jb tr.drop td {
+  animation: sq-jdrop 10s infinite both;
+}
+
+@keyframes sq-jdrop {
+  0%, 38% { opacity: 1; background: none; text-decoration: none; }
+  42% { background: rgb(224 122 122 / 0.25); text-decoration: none; }
+  48%, 92% { opacity: 0.25; text-decoration: line-through; background: none; }
+  97%, 100% { opacity: 1; }
+}
+
+/* result rows appear one by one */
+.sq-jb .res tbody tr {
+  animation: sq-in 10s var(--d) infinite both;
+}
+
+/* a NULL that gets filled in flashes red */
+.post .sq-tbl td.nul {
+  color: var(--bad);
+  font-style: italic;
+  animation: sq-nul 10s var(--d, 0s) infinite both;
+}
+
+@keyframes sq-nul {
+  0%, 1% { background: none; }
+  3%, 14% { background: rgb(224 122 122 / 0.3); }
+  18%, 100% { background: none; }
+}
+
+/* a value that repeats because of one-to-many */
+.post .sq-tbl td.rep {
+  color: var(--right);
+}
+
+/* the filter label that shows up after the join */
+.post .sq-gate.late {
+  animation: sq-late 10s infinite both;
+}
+
+/* CROSS JOIN: every pair fills a grid */
+.sq-cross {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 6px;
+}
+
+.sq-cross .sq-chip {
+  animation: sq-in 10s calc(var(--i) * 0.3s) infinite both;
+}
+
+/* two result tables side by side to compare */
+.sq-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.sq-pair > div > small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* MySQL FULL JOIN: the two halves, labeled */
+.sq-distinct small {
+  align-self: center;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+
+/* ================= memory trick card ================= */
+
+.post .sq-trick-title {
+  margin: 28px 0 10px;
+  color: var(--bright);
+  font-weight: bold;
+}
+
+.sq-trick {
+  margin: 0 0 24px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.sq-trick > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sq-trick > div:last-child {
+  border-bottom: none;
+}
+
+/* the big colored word; each one glows in turn */
+.sq-trick b {
+  color: var(--c);
+  font-size: 19px;
+  letter-spacing: 0.5px;
+  animation: sq-trick 8s calc(var(--i) * 2s) infinite both;
+}
+
+.sq-trick span {
+  color: #ccc;
+  font-size: 14px;
+}
+
+@keyframes sq-trick {
+  0% { text-shadow: none; }
+  3%, 20% { text-shadow: 0 0 12px var(--c); }
+  25%, 100% { text-shadow: none; }
+}
+
+.sq-trick .g { --c: #5ccf7a; }
+.sq-trick .b { --c: #5b9cf5; }
+.sq-trick .p { --c: #b27cf2; }
+.sq-trick .o { --c: var(--right); }
+.sq-trick .r { --c: var(--bad); }
+
+
+/* ---------- extra contents links ---------- */
+
+.post .toc .sq-toc-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}

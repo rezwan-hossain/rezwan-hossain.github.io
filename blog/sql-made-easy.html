@@ -1,0 +1,2027 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>45 SQL Interview Questions: Beginner to Advanced · Rezwan Hossain</title>
+    <meta
+      name="description"
+      content="45 SQL interview questions from beginner to advanced, answered in easy words with example tables, results, memory tricks and CSS animations. JOINs, GROUP BY, subqueries, CTEs, window functions, indexes, transactions and normalization."
+    />
+    <link
+      rel="canonical"
+      href="https://rezwan-hossain.github.io/minimalist-portfolio/blog/sql-made-easy.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="45 SQL Interview Questions: Beginner to Advanced" />
+    <meta
+      property="og:description"
+      content="Every answer in easy words, with an example, the result and one line to remember."
+    />
+    <meta
+      property="og:url"
+      content="https://rezwan-hossain.github.io/minimalist-portfolio/blog/sql-made-easy.html"
+    />
+    <meta property="article:published_time" content="2026-11-26" />
+    <meta property="article:author" content="Rezwan Hossain" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="blog.css" />
+    <link rel="stylesheet" href="sql.css" />
+  </head>
+  <body>
+    <article class="container post">
+      <header>
+        <a class="back" href="index.html">← all posts</a>
+        <h1>45 SQL Interview Questions: Beginner to Advanced</h1>
+        <p class="date">Nov 26, 2026 · by Rezwan Hossain</p>
+      </header>
+
+      <p>
+        Preparing for an SQL interview? This guide covers 45 commonly asked SQL
+        questions, from basic concepts to advanced queries. We'll learn SQL in a
+        simple, practical way: small examples, the expected output, and a short
+        tip that's easy to remember.
+      </p>
+      <p>The questions are in three levels:</p>
+      <ul>
+        <li><b>Beginner (1–15):</b> SQL basics, filtering, sorting and changing data.</li>
+        <li><b>Intermediate (16–30):</b> aggregate functions, GROUP BY, JOINs, subqueries and more.</li>
+        <li><b>Advanced (31–45):</b> CTEs, window functions, indexes, normalization and query optimization.</li>
+      </ul>
+
+      <h2 id="how-to-use">How to use this guide</h2>
+      <ul>
+        <li>Each answer has a query, the <b>expected output</b>, and a "Remember" line. Many also have a small animation so you can <em>see</em> what SQL is doing.</li>
+        <li>The "Remember" lines are memory hooks, not definitions. In an interview, say the real explanation and use the hook to recall it.</li>
+        <li>Examples use standard SQL. Where MySQL, PostgreSQL or SQL Server differ, the answer says so.</li>
+        <li>Don't just read the queries. Run them on a free online SQL playground and change things.</li>
+      </ul>
+
+      <p>Most examples use one simple <code>Employees</code> table, so you can follow along easily:</p>
+      <table class="sq-tbl">
+        <caption>Employees</caption>
+        <thead><tr><th>id</th><th>name</th><th>dept</th><th>salary</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Rahim</td><td>CSE</td><td>50000</td></tr>
+          <tr><td>2</td><td>Karim</td><td>EEE</td><td>40000</td></tr>
+          <tr><td>3</td><td>Sumon</td><td>CSE</td><td>60000</td></tr>
+          <tr><td>4</td><td>Nadia</td><td>BBA</td><td>45000</td></tr>
+          <tr><td>5</td><td>Tania</td><td>CSE</td><td>55000</td></tr>
+          <tr><td>6</td><td>Jamal</td><td>EEE</td><td>35000</td></tr>
+        </tbody>
+      </table>
+
+      <nav class="toc" aria-label="Contents">
+        <p>Contents</p>
+        <ol>
+          <li><a href="#q1">What is SQL</a></li>
+          <li><a href="#q2">Database</a></li>
+          <li><a href="#q3">Table, row, column</a></li>
+          <li><a href="#q4">SQL vs MySQL</a></li>
+          <li><a href="#q5">Primary key</a></li>
+          <li><a href="#q6">Foreign key</a></li>
+          <li><a href="#q7">WHERE vs HAVING</a></li>
+          <li><a href="#q8">Select all records</a></li>
+          <li><a href="#q9">Select columns</a></li>
+          <li><a href="#q10">DISTINCT</a></li>
+          <li><a href="#q11">ORDER BY</a></li>
+          <li><a href="#q12">WHERE filter</a></li>
+          <li><a href="#q13">LIMIT</a></li>
+          <li><a href="#q14">INSERT</a></li>
+          <li><a href="#q15">UPDATE and DELETE</a></li>
+          <li><a href="#q16">Aggregate functions</a></li>
+          <li><a href="#q17">COUNT, SUM, AVG, MIN, MAX</a></li>
+          <li><a href="#q18">GROUP BY</a></li>
+          <li><a href="#q19">COUNT(*) vs COUNT(col)</a></li>
+          <li><a href="#q20">LIKE</a></li>
+          <li><a href="#q21">IN, BETWEEN, IS NULL</a></li>
+          <li><a href="#q22">SQL joins</a></li>
+          <li><a href="#q23">INNER JOIN</a></li>
+          <li><a href="#q24">LEFT and RIGHT JOIN</a></li>
+          <li><a href="#q25">FULL OUTER JOIN</a></li>
+          <li><a href="#q26">UNION vs UNION ALL</a></li>
+          <li><a href="#q27">Subquery</a></li>
+          <li><a href="#q28">Correlated subquery</a></li>
+          <li><a href="#q29">CASE WHEN</a></li>
+          <li><a href="#q30">DELETE, TRUNCATE, DROP</a></li>
+          <li><a href="#q31">CTE</a></li>
+          <li><a href="#q32">Recursive CTE</a></li>
+          <li><a href="#q33">Window functions</a></li>
+          <li><a href="#q34">ROW_NUMBER, RANK, DENSE_RANK</a></li>
+          <li><a href="#q35">PARTITION BY</a></li>
+          <li><a href="#q36">RANK vs ROW_NUMBER</a></li>
+          <li><a href="#q37">Second-highest salary</a></li>
+          <li><a href="#q38">Find duplicates</a></li>
+          <li><a href="#q39">Delete duplicates</a></li>
+          <li><a href="#q40">Above department average</a></li>
+          <li><a href="#q41">Index</a></li>
+          <li><a href="#q42">Normalization</a></li>
+          <li><a href="#q43">Transactions</a></li>
+          <li><a href="#q44">COMMIT and ROLLBACK</a></li>
+          <li><a href="#q45">Optimize a slow query</a></li>
+        </ol>
+        <p class="sq-toc-more">
+          <a href="#how-to-use">How to use this guide</a>
+          <a href="#joins">SQL JOIN questions</a>
+          <a href="#mistakes">Common mistakes</a>
+          <a href="#quiz">Quick quiz</a>
+          <a href="#remember">Remember it like this</a>
+        </p>
+      </nav>
+
+      <!-- ================= LEVEL 1 ================= -->
+
+      <h2 id="level1"><span class="sq-level l1">Level 1</span>Beginner (1–15)</h2>
+
+      <h3 id="q1">1. What is SQL?</h3>
+      <p>
+        SQL (Structured Query Language) is the standard language for
+        communicating with a database: reading, adding, changing and deleting data. You ask a question, and the database answers with a table.
+      </p>
+      <pre><code>SELECT name FROM Employees;</code></pre>
+      <p>This means: "Give me the names of all employees."</p>
+      <p class="sq-remember">Remember: SQL = asking a database questions.</p>
+
+      <h3 id="q2">2. What is a database?</h3>
+      <p>
+        A database is an organized collection of data, stored so you can find
+        it, change it and keep it safe. Imagine a big cupboard with labeled
+        drawers. Each drawer is a table.
+      </p>
+      <p class="sq-remember">Remember: Database = cupboard. Tables = drawers.</p>
+
+      <h3 id="q3">3. What is a table, row, and column?</h3>
+      <p>Think of an Excel sheet:</p>
+      <ul>
+        <li><b>Table</b> = the whole sheet (Employees)</li>
+        <li><b>Row</b> = one line, one record (Rahim, CSE, 50000)</li>
+        <li><b>Column</b> = one heading (salary)</li>
+      </ul>
+      <p class="sq-remember">Remember: Table = sheet. Row = one person. Column = one detail.</p>
+
+      <h3 id="q4">4. What is the difference between SQL and MySQL?</h3>
+      <p>
+        SQL is the <b>language</b>. MySQL is a <b>program</b> (a database
+        system) that understands SQL. PostgreSQL, SQLite and SQL Server are
+        other programs that speak the same language.
+      </p>
+      <p class="sq-remember">Remember: SQL = English. MySQL = a person who speaks English.</p>
+
+      <h3 id="q5">5. What is a primary key?</h3>
+      <p>
+        A primary key is a column that gives every row a unique ID. Two rows
+        can't have the same value, and it can't be empty (NULL). In our table
+        it's <code>id</code>.
+      </p>
+      <pre><code>CREATE TABLE Employees (
+  id INT PRIMARY KEY,
+  name VARCHAR(50)
+);</code></pre>
+      <p class="sq-remember">Remember: Primary key = a unique identifier for each row, like a National ID card. Unique and never empty.</p>
+
+      <h3 id="q6">6. What is a foreign key?</h3>
+      <p>
+        A foreign key is a column that points to the primary key of another
+        table. It connects two tables.
+      </p>
+      <table class="sq-tbl">
+        <caption>Marks</caption>
+        <thead><tr><th>student_id → Students.id</th><th>marks</th></tr></thead>
+        <tbody><tr><td>1</td><td>85</td></tr><tr><td>2</td><td>90</td></tr></tbody>
+      </table>
+      <p>
+        <code>student_id</code> points to <code>Students.id</code>. The
+        database won't let you add marks for a student who doesn't exist.
+      </p>
+      <p class="sq-remember">Remember: Foreign key = an arrow to another table's ID.</p>
+
+      <h3 id="q7">7. What is the difference between WHERE and HAVING?</h3>
+      <ul>
+        <li><b>WHERE</b> filters <b>rows</b>, before grouping.</li>
+        <li><b>HAVING</b> filters <b>groups</b>, after grouping.</li>
+      </ul>
+      <pre><code>SELECT dept, AVG(salary)
+FROM Employees
+WHERE salary &gt; 36000          -- rows: Jamal is out
+GROUP BY dept
+HAVING AVG(salary) &gt; 42000;   -- groups: EEE is out</code></pre>
+      <p>
+        Why? Because of the order SQL runs a query. You <em>write</em> SELECT
+        first, but it runs fifth. Watch the run order (number in the corner):
+      </p>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Query parts in written order light up in run order: FROM 6 rows, WHERE 5 rows, GROUP BY 3 groups, HAVING 2 groups, SELECT, ORDER BY, LIMIT 1 row."
+      >
+        <div class="sq-order">
+          <span class="sq-op" style="--r: 5">SELECT<b>5</b><small>pick columns</small></span>
+          <span class="sq-op" style="--r: 1">FROM<b>1</b><small>6 rows</small></span>
+          <span class="sq-op" style="--r: 2">WHERE<b>2</b><small>5 rows</small></span>
+          <span class="sq-op" style="--r: 3">GROUP BY<b>3</b><small>3 groups</small></span>
+          <span class="sq-op" style="--r: 4">HAVING<b>4</b><small>2 groups</small></span>
+          <span class="sq-op" style="--r: 6">ORDER BY<b>6</b><small>sorted</small></span>
+          <span class="sq-op" style="--r: 7">LIMIT<b>7</b><small>1 row</small></span>
+        </div>
+        <div class="sq-says order">
+          <p style="--r: 1"><b>1 FROM</b> · Open the Employees table. 6 rows.</p>
+          <p style="--r: 2"><b>2 WHERE</b> · Check each row. Jamal (35000) is out. 5 rows.</p>
+          <p style="--r: 3"><b>3 GROUP BY</b> · Put rows into baskets by dept. 3 groups.</p>
+          <p style="--r: 4"><b>4 HAVING</b> · Check each basket. EEE's average is too low. 2 groups.</p>
+          <p style="--r: 5"><b>5 SELECT</b> · Now pick the columns to show.</p>
+          <p style="--r: 6"><b>6 ORDER BY</b> · Sort the result.</p>
+          <p style="--r: 7"><b>7 LIMIT</b> · Keep only the first rows.</p>
+        </div>
+      </div>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="HAVING checks whole groups: CSE average 55k and BBA average 45k pass, EEE average 37.5k fails and drops away."
+      >
+        <div class="sq-groups">
+          <span class="sq-chip">CSE · avg 55k</span>
+          <span class="sq-chip out">EEE · avg 37.5k</span>
+          <span class="sq-chip">BBA · avg 45k</span>
+        </div>
+        <p class="sq-gate">HAVING AVG(salary) &gt; 42000 · checks each group, not each row</p>
+      </div>
+      <p class="sq-remember">
+        Remember: WHERE = rows at the door. HAVING = groups after sorting. Run
+        order: "<b>F</b>ind <b>W</b>ater, <b>G</b>et <b>H</b>ot <b>S</b>oup,
+        <b>O</b>r <b>L</b>eave" (FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY,
+        LIMIT).
+      </p>
+
+      <p class="sq-trick-title">Quick memory trick</p>
+      <div class="sq-trick">
+        <div><b class="b" style="--i: 0">WHERE</b><span>Filters rows · before GROUP BY · no COUNT/AVG</span></div>
+        <div><b class="o" style="--i: 1">HAVING</b><span>Filters groups · after GROUP BY · can use COUNT/AVG</span></div>
+      </div>
+
+      <h3 id="q8">8. How do you retrieve all records from a table?</h3>
+      <pre><code>SELECT * FROM Employees;</code></pre>
+      <p><code>*</code> means "every column". You get all 6 rows with all 4 columns.</p>
+      <p class="sq-remember">Remember: * = everything.</p>
+
+      <h3 id="q9">9. How do you select specific columns?</h3>
+      <p>Write the column names instead of <code>*</code>, separated by commas.</p>
+      <pre><code>SELECT name, salary FROM Employees;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="The full Employees table. The name and salary columns light up green while id and dept fade out."
+      >
+        <table class="sq-tbl">
+          <thead><tr><th class="dm">id</th><th class="pk">name</th><th class="dm">dept</th><th class="pk">salary</th></tr></thead>
+          <tbody>
+            <tr><td class="dm">1</td><td class="pk">Rahim</td><td class="dm">CSE</td><td class="pk">50000</td></tr>
+            <tr><td class="dm">2</td><td class="pk">Karim</td><td class="dm">EEE</td><td class="pk">40000</td></tr>
+            <tr><td class="dm">3</td><td class="pk">Sumon</td><td class="dm">CSE</td><td class="pk">60000</td></tr>
+          </tbody>
+        </table>
+        <p class="sq-cap">only the columns you name come back</p>
+      </div>
+      <p>
+        Tip: in real apps, avoid <code>SELECT *</code>. Asking only for what
+        you need is faster and safer.
+      </p>
+      <p class="sq-remember">Remember: Name the columns you want.</p>
+
+      <h3 id="q10">10. How do you remove duplicate records using DISTINCT?</h3>
+      <pre><code>SELECT DISTINCT dept FROM Employees;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Six dept values: CSE, EEE, CSE, BBA, CSE, EEE. The repeats flash red and drop away, leaving CSE, EEE, BBA."
+      >
+        <div class="sq-distinct">
+          <span class="sq-chip cse">CSE</span>
+          <span class="sq-chip eee">EEE</span>
+          <span class="sq-chip cse rep">CSE</span>
+          <span class="sq-chip bba">BBA</span>
+          <span class="sq-chip cse rep">CSE</span>
+          <span class="sq-chip eee rep">EEE</span>
+        </div>
+        <p class="sq-cap">result: CSE, EEE, BBA · each value once</p>
+      </div>
+      <p class="sq-remember">Remember: DISTINCT = no repeats.</p>
+
+      <h3 id="q11">11. How do you sort records using ORDER BY?</h3>
+      <pre><code>SELECT name, salary FROM Employees
+ORDER BY salary DESC;</code></pre>
+      <p>
+        <code>DESC</code> = high to low. <code>ASC</code> = low to high (the
+        default).
+      </p>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Six salary bars in table order slide into sorted order from 60k down to 35k. Then a LIMIT 3 line appears and the bottom three fade."
+      >
+        <div class="sq-sort">
+          <span class="sq-bar" style="--a: 0; --b: 2; --s: 50">Rahim<span>50k</span></span>
+          <span class="sq-bar cut" style="--a: 1; --b: 4; --s: 40">Karim<span>40k</span></span>
+          <span class="sq-bar" style="--a: 2; --b: 0; --s: 60">Sumon<span>60k</span></span>
+          <span class="sq-bar cut" style="--a: 3; --b: 3; --s: 45">Nadia<span>45k</span></span>
+          <span class="sq-bar" style="--a: 4; --b: 1; --s: 55">Tania<span>55k</span></span>
+          <span class="sq-bar cut" style="--a: 5; --b: 5; --s: 35">Jamal<span>35k</span></span>
+          <span class="sq-limit">LIMIT 3</span>
+        </div>
+        <div class="sq-says sort">
+          <p><b>table order</b> · rows sit in no special order</p>
+          <p><b>ORDER BY salary DESC</b> · highest first</p>
+          <p><b>LIMIT 3</b> · keep the top 3 (see question 13)</p>
+        </div>
+      </div>
+      <p class="sq-remember">Remember: ORDER BY = line up. DESC = biggest first.</p>
+
+      <h3 id="q12">12. How do you filter records using WHERE?</h3>
+      <pre><code>SELECT name FROM Employees WHERE salary &gt; 45000;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Six employee chips. Rahim, Sumon and Tania turn green and pass. Karim, Nadia and Jamal turn red and drop away."
+      >
+        <div class="sq-filter">
+          <span class="sq-chip">Rahim 50k</span>
+          <span class="sq-chip out">Karim 40k</span>
+          <span class="sq-chip">Sumon 60k</span>
+          <span class="sq-chip out">Nadia 45k</span>
+          <span class="sq-chip">Tania 55k</span>
+          <span class="sq-chip out">Jamal 35k</span>
+        </div>
+        <p class="sq-gate">WHERE salary &gt; 45000 · Nadia is out too: 45000 is not <em>greater</em> than 45000</p>
+      </div>
+      <table class="sq-tbl">
+        <thead><tr><th>name</th></tr></thead>
+        <tbody><tr><td>Rahim</td></tr><tr><td>Sumon</td></tr><tr><td>Tania</td></tr></tbody>
+      </table>
+      <p class="sq-remember">Remember: WHERE filters individual rows, like a security gate.</p>
+
+      <h3 id="q13">13. What is the use of LIMIT?</h3>
+      <p>LIMIT keeps only the first few rows. Use it with ORDER BY to get "top N".</p>
+      <pre><code>SELECT name, salary FROM Employees
+ORDER BY salary DESC
+LIMIT 3;</code></pre>
+      <table class="sq-tbl">
+        <thead><tr><th>name</th><th>salary</th></tr></thead>
+        <tbody><tr><td>Sumon</td><td>60000</td></tr><tr><td>Tania</td><td>55000</td></tr><tr><td>Rahim</td><td>50000</td></tr></tbody>
+      </table>
+      <p>
+        Without ORDER BY, the database doesn't guarantee row order. LIMIT may
+        return different rows depending on the execution plan or the state of
+        the data. SQL Server uses <code>TOP 3</code> instead of LIMIT.
+      </p>
+      <p class="sq-remember">Remember: ORDER BY + LIMIT = top N.</p>
+
+      <h3 id="q14">14. How do you insert new records?</h3>
+      <pre><code>INSERT INTO Employees (id, name, dept, salary)
+VALUES (7, 'Rina', 'BBA', 42000);</code></pre>
+      <p class="sq-remember">Remember: INSERT INTO table (columns) VALUES (values).</p>
+
+      <h3 id="q15">15. How do you update and delete records?</h3>
+      <pre><code>UPDATE Employees SET salary = 52000 WHERE id = 1;
+
+DELETE FROM Employees WHERE id = 6;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Step 1, INSERT: a new row for Rina slides in and flashes green. Step 2, UPDATE: Rahim's salary changes from 50000 to 52000. Step 3, DELETE: Jamal's row flashes red and fades out."
+      >
+        <table class="sq-tbl">
+          <thead><tr><th>id</th><th>name</th><th>salary</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Rahim</td><td><span class="sq-swap sq-upd"><span class="old">50000</span><span class="new">52000</span></span></td></tr>
+            <tr><td>2</td><td>Karim</td><td>40000</td></tr>
+            <tr class="rm"><td>6</td><td>Jamal</td><td>35000</td></tr>
+            <tr class="ins"><td>7</td><td>Rina</td><td>42000</td></tr>
+          </tbody>
+        </table>
+        <div class="sq-says sort">
+          <p><b>INSERT</b> · a new row for Rina is added</p>
+          <p><b>UPDATE</b> · Rahim's salary: 50000 → 52000</p>
+          <p><b>DELETE</b> · Jamal's row is removed</p>
+        </div>
+      </div>
+      <p>
+        <b>Careful:</b> always add WHERE. <code>UPDATE Employees SET salary =
+        0;</code> without WHERE changes <em>every</em> row.
+      </p>
+      <p class="sq-remember">Remember: INSERT = add. UPDATE = change. DELETE = remove. Always use WHERE.</p>
+
+      <!-- ================= LEVEL 2 ================= -->
+
+      <h2 id="level2"><span class="sq-level l2">Level 2</span>Intermediate (16–30)</h2>
+
+      <h3 id="q16">16. What are aggregate functions?</h3>
+      <p>
+        Aggregate functions take many rows and give back <b>one number</b>.
+        Imagine a column of salaries squeezed into a single answer.
+      </p>
+      <p class="sq-remember">Remember: Aggregate = many values → one answer.</p>
+
+      <h3 id="q17">17. Explain COUNT(), SUM(), AVG(), MIN(), and MAX().</h3>
+      <pre><code>SELECT COUNT(*), SUM(salary), AVG(salary), MIN(salary), MAX(salary)
+FROM Employees;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Results pop in one by one: COUNT 6, SUM 285000, AVG 47500, MIN 35000, MAX 60000."
+      >
+        <div class="sq-pops">
+          <span class="sq-chip" style="--i: 0">COUNT <b>6</b></span>
+          <span class="sq-chip" style="--i: 1">SUM <b>285000</b></span>
+          <span class="sq-chip" style="--i: 2">AVG <b>47500</b></span>
+          <span class="sq-chip" style="--i: 3">MIN <b>35000</b></span>
+          <span class="sq-chip" style="--i: 4">MAX <b>60000</b></span>
+        </div>
+        <p class="sq-cap">COUNT = how many · SUM = total · AVG = average · MIN = smallest · MAX = biggest</p>
+      </div>
+      <p>
+        Good to know: SUM, AVG, MIN, MAX and COUNT(column) <b>ignore NULL</b>
+        values. Only <code>COUNT(*)</code> counts every row (see
+        <a href="#q19">question 19</a>). To filter on these results, use HAVING
+        (<a href="#q7">question 7</a>).
+      </p>
+      <p class="sq-remember">Remember: Count it, add it, average it, smallest, biggest.</p>
+
+      <h3 id="q18">18. What is GROUP BY?</h3>
+      <p>
+        GROUP BY puts rows with the same value into one group, then the
+        aggregate runs on each group. Imagine sorting laundry into baskets,
+        then counting each basket.
+      </p>
+      <pre><code>SELECT dept, COUNT(*), AVG(salary)
+FROM Employees
+GROUP BY dept;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Step 1: six employee chips colored by department. Step 2: they drop into three baskets, CSE, EEE and BBA. Step 3: each basket becomes one row: CSE count 3 average 55k, EEE count 2 average 37.5k, BBA count 1 average 45k."
+      >
+        <div class="sq-layers">
+          <div class="sq-l1 sq-rows">
+            <span class="sq-chip cse">Rahim · CSE</span>
+            <span class="sq-chip eee">Karim · EEE</span>
+            <span class="sq-chip cse">Sumon · CSE</span>
+            <span class="sq-chip bba">Nadia · BBA</span>
+            <span class="sq-chip cse">Tania · CSE</span>
+            <span class="sq-chip eee">Jamal · EEE</span>
+          </div>
+          <div class="sq-l2 sq-baskets">
+            <div class="sq-basket cse">
+              <small>CSE</small>
+              <span class="sq-chip cse" style="--i: 0">Rahim 50k</span>
+              <span class="sq-chip cse" style="--i: 1">Sumon 60k</span>
+              <span class="sq-chip cse" style="--i: 2">Tania 55k</span>
+            </div>
+            <div class="sq-basket eee">
+              <small>EEE</small>
+              <span class="sq-chip eee" style="--i: 3">Karim 40k</span>
+              <span class="sq-chip eee" style="--i: 4">Jamal 35k</span>
+            </div>
+            <div class="sq-basket bba">
+              <small>BBA</small>
+              <span class="sq-chip bba" style="--i: 5">Nadia 45k</span>
+            </div>
+          </div>
+          <div class="sq-l3 sq-sum">
+            <span class="sq-chip cse">CSE <em>· COUNT</em> 3 <em>· AVG</em> 55000</span>
+            <span class="sq-chip eee">EEE <em>· COUNT</em> 2 <em>· AVG</em> 37500</span>
+            <span class="sq-chip bba">BBA <em>· COUNT</em> 1 <em>· AVG</em> 45000</span>
+          </div>
+        </div>
+        <p class="sq-cap">rows → baskets → one row per basket</p>
+      </div>
+      <p>
+        Rule: every column in SELECT must be in GROUP BY or inside an aggregate.
+        <code>SELECT name … GROUP BY dept</code> fails, because a basket has
+        three names and SQL can't pick one.
+      </p>
+      <p>Want to keep only some groups? That's HAVING (<a href="#q7">question 7</a>).</p>
+      <p class="sq-remember">Remember: GROUP BY groups rows with the same values, like baskets. One row per basket.</p>
+
+      <h3 id="q19">19. What is the difference between COUNT(*) and COUNT(column)?</h3>
+      <p>
+        <code>COUNT(*)</code> counts every row. <code>COUNT(column)</code> counts
+        only rows where that column is <b>not NULL</b>.
+      </p>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Four rows of phone numbers. Ticks appear next to Rahim, Karim and Sumon; Nadia's phone is NULL and gets a cross. COUNT(*) is 4, COUNT(phone) is 3."
+      >
+        <table class="sq-tbl">
+          <thead><tr><th>name</th><th>phone</th></tr></thead>
+          <tbody>
+            <tr><td>Rahim</td><td>017…<span class="sq-tick sq-good" style="--i: 0">✓</span></td></tr>
+            <tr><td>Karim</td><td>018…<span class="sq-tick sq-good" style="--i: 1">✓</span></td></tr>
+            <tr><td>Sumon</td><td>019…<span class="sq-tick sq-good" style="--i: 2">✓</span></td></tr>
+            <tr><td>Nadia</td><td class="sq-null">NULL<span class="sq-tick sq-bad" style="--i: 3">✗</span></td></tr>
+          </tbody>
+        </table>
+        <div class="sq-pops" style="margin-top: 12px">
+          <span class="sq-chip" style="--i: 5">COUNT(*) <b>4</b></span>
+          <span class="sq-chip" style="--i: 6">COUNT(phone) <b>3</b></span>
+        </div>
+      </div>
+      <p class="sq-remember">Remember: COUNT(*) counts rows. COUNT(column) skips NULLs.</p>
+
+      <h3 id="q20">20. What is the use of LIKE?</h3>
+      <p>LIKE searches text with a pattern.</p>
+      <ul>
+        <li><code>%</code> = any number of letters (even zero)</li>
+        <li><code>_</code> = exactly one letter</li>
+      </ul>
+      <pre><code>SELECT name FROM Employees WHERE name LIKE 'Ra%';</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Names checked against the pattern Ra percent: Rahim and Rakib match and turn green. Karim, Nadia and Tania don't start with Ra and drop away."
+      >
+        <div class="sq-filter">
+          <span class="sq-chip"><b class="sq-good">Ra</b>him</span>
+          <span class="sq-chip out">Karim</span>
+          <span class="sq-chip"><b class="sq-good">Ra</b>kib</span>
+          <span class="sq-chip out">Nadia</span>
+          <span class="sq-chip out">Tania</span>
+        </div>
+        <p class="sq-gate">LIKE 'Ra%' · starts with "Ra", anything after</p>
+      </div>
+      <p>
+        More: <code>'%im'</code> = ends with "im" (Rahim, Karim).
+        <code>'_a%'</code> = second letter is "a".
+      </p>
+      <p class="sq-remember">Remember: % = many letters. _ = one letter.</p>
+
+      <h3 id="q21">21. Explain IN, BETWEEN, and IS NULL.</h3>
+      <pre><code>WHERE dept IN ('CSE', 'BBA')            -- any value in the list
+WHERE salary BETWEEN 40000 AND 50000    -- a range, both ends included
+WHERE phone IS NULL                     -- value is missing</code></pre>
+      <p>
+        NULL means "unknown". It is not 0 and not empty text. Any normal
+        comparison with NULL gives <b>UNKNOWN</b>, so
+        <code>WHERE phone = NULL</code> finds nothing. Always use
+        <code>IS NULL</code>.
+      </p>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Comparisons and results appear one by one: 5 = 5 is TRUE. NULL = NULL is UNKNOWN. NULL not equal to 5 is UNKNOWN. NULL IS NULL is TRUE. COALESCE(NULL, 0) gives 0."
+      >
+        <div class="sq-nulls">
+          <p class="sq-eq"><code>5 = 5</code><span>→</span><b class="t" style="--d: 0.2s">TRUE</b></p>
+          <p class="sq-eq"><code>NULL = NULL</code><span>→</span><b class="u" style="--d: 0.7s">UNKNOWN</b></p>
+          <p class="sq-eq"><code>NULL &lt;&gt; 5</code><span>→</span><b class="u" style="--d: 1.2s">UNKNOWN</b></p>
+          <p class="sq-eq"><code>NULL IS NULL</code><span>→</span><b class="t" style="--d: 1.7s">TRUE</b></p>
+          <p class="sq-eq"><code>COALESCE(NULL, 0)</code><span>→</span><b class="t" style="--d: 2.2s">0</b></p>
+        </div>
+        <p class="sq-cap">COALESCE gives the first value that isn't NULL: handy for "show 0 instead of blank"</p>
+      </div>
+      <p class="sq-remember">Remember: IN = list. BETWEEN = range. NULL = unknown, so use IS NULL.</p>
+
+      <h3 id="q22">22. What are SQL joins?</h3>
+      <p>
+        A JOIN combines rows from two tables using a matching column. Imagine
+        two tables:
+      </p>
+      <div class="sq-tables" style="margin: 0 0 12px">
+        <table class="sq-tbl">
+          <caption>Students</caption>
+          <thead><tr><th>id</th><th>name</th></tr></thead>
+          <tbody><tr><td>1</td><td>Rahim</td></tr><tr><td>2</td><td>Karim</td></tr><tr><td>3</td><td>Sumon</td></tr></tbody>
+        </table>
+        <table class="sq-tbl">
+          <caption>Marks</caption>
+          <thead><tr><th>student_id</th><th>marks</th></tr></thead>
+          <tbody><tr><td>1</td><td>85</td></tr><tr><td>2</td><td>90</td></tr><tr><td>4</td><td>70</td></tr></tbody>
+        </table>
+      </div>
+      <p>
+        We match <code>Students.id = Marks.student_id</code>. Sumon has no
+        mark, and the mark 70 belongs to student 4, who doesn't exist. Those
+        two rows are where the JOINs differ. <b>Click a JOIN type:</b>
+      </p>
+
+      <div class="sq-viz sq-join">
+        <input type="radio" name="jt" id="jt-inner" checked />
+        <input type="radio" name="jt" id="jt-left" />
+        <input type="radio" name="jt" id="jt-right" />
+        <input type="radio" name="jt" id="jt-full" />
+
+        <div class="sq-tabs">
+          <label for="jt-inner">INNER</label>
+          <label for="jt-left">LEFT</label>
+          <label for="jt-right">RIGHT</label>
+          <label for="jt-full">FULL OUTER</label>
+        </div>
+
+        <div class="sq-stage">
+          <div class="sq-venn" aria-hidden="true">
+            <span class="sq-circle b"></span>
+            <span class="sq-circle a"><span class="sq-both"></span></span>
+            <small class="l">Students</small>
+            <small class="r">Marks</small>
+          </div>
+          <div>
+            <div class="sq-code">
+              <span class="kw">SELECT</span> name, marks<br />
+              <span class="kw">FROM</span> Students<br />
+              <span class="j inner">INNER JOIN</span><span class="j left">LEFT JOIN</span><span class="j right">RIGHT JOIN</span><span class="j full">FULL OUTER JOIN</span>
+              Marks<br />
+              <span class="kw">ON</span> Students.id = Marks.student_id;
+            </div>
+            <p class="sq-say">
+              <span class="inner">Only rows that match in both tables.</span>
+              <span class="left">Every student. No mark? You get NULL.</span>
+              <span class="right">Every mark. No student? You get NULL.</span>
+              <span class="full">Everything from both sides. Nobody is left out.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="sq-tables">
+          <table class="sq-tbl">
+            <caption>Students</caption>
+            <thead><tr><th>id</th><th>name</th></tr></thead>
+            <tbody>
+              <tr class="p1"><td>1</td><td>Rahim</td></tr>
+              <tr class="p2"><td>2</td><td>Karim</td></tr>
+              <tr class="nm from-l"><td>3</td><td>Sumon</td></tr>
+            </tbody>
+          </table>
+          <table class="sq-tbl">
+            <caption>Marks</caption>
+            <thead><tr><th>student_id</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr class="p1"><td>1</td><td>85</td></tr>
+              <tr class="p2"><td>2</td><td>90</td></tr>
+              <tr class="nm from-r"><td>4</td><td>70</td></tr>
+            </tbody>
+          </table>
+          <span class="sq-arrow">→</span>
+          <table class="sq-tbl sq-result">
+            <caption>Result</caption>
+            <thead><tr><th>name</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr><td>Rahim</td><td>85</td></tr>
+              <tr><td>Karim</td><td>90</td></tr>
+              <tr class="l"><td>Sumon</td><td class="sq-null">NULL</td></tr>
+              <tr class="r"><td class="sq-null">NULL</td><td>70</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sq-cap">green = rows that find a partner (1↔1, 2↔2) · red = rows with no partner</p>
+      </div>
+      <p class="sq-remember">Remember: JOIN = match two tables by ID.</p>
+      <p>More JOIN interview questions (anti-join, SELF JOIN, CROSS JOIN, three tables…) are in the <a href="#joins">SQL JOIN Questions</a> section.</p>
+
+      <h3 id="q23">23. Explain INNER JOIN.</h3>
+      <p>INNER JOIN returns only the rows that match in <b>both</b> tables.</p>
+      <pre><code>SELECT name, marks
+FROM Students
+INNER JOIN Marks ON Students.id = Marks.student_id;</code></pre>
+      <div
+        class="sq-viz sq-jb"
+        role="img"
+        aria-label="INNER JOIN step by step: Rahim pairs with 85 and Karim with 90, and each pair appears in the result. Sumon and student 4 have no partner and fade out."
+      >
+        <div class="sq-tables" style="margin-top: 0">
+          <table class="sq-tbl">
+            <caption>Students</caption>
+            <thead><tr><th>id</th><th>name</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>1</td><td>Rahim</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>2</td><td>Karim</td></tr>
+              <tr class="drop"><td>3</td><td>Sumon</td></tr>
+            </tbody>
+          </table>
+          <table class="sq-tbl">
+            <caption>Marks</caption>
+            <thead><tr><th>student_id</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>1</td><td>85</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>2</td><td>90</td></tr>
+              <tr class="drop"><td>4</td><td>70</td></tr>
+            </tbody>
+          </table>
+          <span class="sq-arrow">→</span>
+          <table class="sq-tbl res">
+            <caption>Result</caption>
+            <thead><tr><th>name</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr style="--d: 0.4s"><td>Rahim</td><td>85</td></tr>
+              <tr style="--d: 1.1s"><td>Karim</td><td>90</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sq-cap">pairs glow, the result fills in, rows with no partner fade out</p>
+      </div>
+      <p>
+        Sumon has no mark and student 4 has no name, so both are dropped.
+        Plain <code>JOIN</code> means INNER JOIN.
+      </p>
+      <p class="sq-remember">Remember: INNER = only common data.</p>
+
+      <h3 id="q24">24. Explain LEFT JOIN and RIGHT JOIN.</h3>
+      <p>
+        <b>LEFT JOIN</b> shows <b>all</b> rows from the left table (the one
+        after FROM), even if they don't have a match. Missing data becomes
+        NULL.
+      </p>
+      <pre><code>SELECT name, marks
+FROM Students
+LEFT JOIN Marks ON Students.id = Marks.student_id;</code></pre>
+      <div
+        class="sq-viz sq-jb"
+        role="img"
+        aria-label="LEFT JOIN step by step: Rahim pairs with 85, Karim with 90, and Sumon is kept with a NULL mark. Student 4's mark fades out."
+      >
+        <div class="sq-tables" style="margin-top: 0">
+          <table class="sq-tbl">
+            <caption>Students</caption>
+            <thead><tr><th>id</th><th>name</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>1</td><td>Rahim</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>2</td><td>Karim</td></tr>
+              <tr class="src" style="--d: 1.8s"><td>3</td><td>Sumon</td></tr>
+            </tbody>
+          </table>
+          <table class="sq-tbl">
+            <caption>Marks</caption>
+            <thead><tr><th>student_id</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>1</td><td>85</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>2</td><td>90</td></tr>
+              <tr class="drop"><td>4</td><td>70</td></tr>
+            </tbody>
+          </table>
+          <span class="sq-arrow">→</span>
+          <table class="sq-tbl res">
+            <caption>Result</caption>
+            <thead><tr><th>name</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr style="--d: 0.4s"><td>Rahim</td><td>85</td></tr>
+              <tr style="--d: 1.1s"><td>Karim</td><td>90</td></tr>
+              <tr style="--d: 1.8s"><td>Sumon</td><td class="nul" style="--d: 1.8s">NULL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sq-cap">every left row makes it · Sumon gets NULL because no mark matched</p>
+      </div>
+      <p><b>RIGHT JOIN</b> is the mirror: it shows <b>all</b> rows from the right table.</p>
+      <pre><code>SELECT name, marks
+FROM Students
+RIGHT JOIN Marks ON Students.id = Marks.student_id;</code></pre>
+      <div
+        class="sq-viz sq-jb"
+        role="img"
+        aria-label="RIGHT JOIN step by step: 85 pairs with Rahim, 90 with Karim, and the mark 70 is kept with a NULL name. Sumon fades out."
+      >
+        <div class="sq-tables" style="margin-top: 0">
+          <table class="sq-tbl">
+            <caption>Students</caption>
+            <thead><tr><th>id</th><th>name</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>1</td><td>Rahim</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>2</td><td>Karim</td></tr>
+              <tr class="drop"><td>3</td><td>Sumon</td></tr>
+            </tbody>
+          </table>
+          <table class="sq-tbl">
+            <caption>Marks</caption>
+            <thead><tr><th>student_id</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>1</td><td>85</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>2</td><td>90</td></tr>
+              <tr class="src" style="--d: 1.8s"><td>4</td><td>70</td></tr>
+            </tbody>
+          </table>
+          <span class="sq-arrow">→</span>
+          <table class="sq-tbl res">
+            <caption>Result</caption>
+            <thead><tr><th>name</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr style="--d: 0.4s"><td>Rahim</td><td>85</td></tr>
+              <tr style="--d: 1.1s"><td>Karim</td><td>90</td></tr>
+              <tr style="--d: 1.8s"><td class="nul" style="--d: 1.8s">NULL</td><td>70</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sq-cap">every right row makes it · 70 gets a NULL name because student 4 doesn't exist</p>
+      </div>
+      <p>
+        Most people use LEFT JOIN and just swap the table order instead of
+        writing RIGHT JOIN. It reads more naturally.
+      </p>
+      <p class="sq-remember">Remember: LEFT = left table gets priority. RIGHT = right table gets priority. Missing match = NULL.</p>
+
+      <h3 id="q25">25. What is FULL OUTER JOIN?</h3>
+      <p>FULL OUTER JOIN keeps everything from both tables, matching where it can.</p>
+      <pre><code>SELECT name, marks
+FROM Students
+FULL OUTER JOIN Marks ON Students.id = Marks.student_id;</code></pre>
+      <div
+        class="sq-viz sq-jb"
+        role="img"
+        aria-label="FULL OUTER JOIN step by step: the two pairs appear, then Sumon with a NULL mark, then the mark 70 with a NULL name. Nothing fades out."
+      >
+        <div class="sq-tables" style="margin-top: 0">
+          <table class="sq-tbl">
+            <caption>Students</caption>
+            <thead><tr><th>id</th><th>name</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>1</td><td>Rahim</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>2</td><td>Karim</td></tr>
+              <tr class="src" style="--d: 1.8s"><td>3</td><td>Sumon</td></tr>
+            </tbody>
+          </table>
+          <table class="sq-tbl">
+            <caption>Marks</caption>
+            <thead><tr><th>student_id</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>1</td><td>85</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>2</td><td>90</td></tr>
+              <tr class="src" style="--d: 2.5s"><td>4</td><td>70</td></tr>
+            </tbody>
+          </table>
+          <span class="sq-arrow">→</span>
+          <table class="sq-tbl res">
+            <caption>Result</caption>
+            <thead><tr><th>name</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr style="--d: 0.4s"><td>Rahim</td><td>85</td></tr>
+              <tr style="--d: 1.1s"><td>Karim</td><td>90</td></tr>
+              <tr style="--d: 1.8s"><td>Sumon</td><td class="nul" style="--d: 1.8s">NULL</td></tr>
+              <tr style="--d: 2.5s"><td class="nul" style="--d: 2.5s">NULL</td><td>70</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sq-cap">every row from both sides · NULL fills the gaps</p>
+      </div>
+      <p>
+        MySQL doesn't support FULL OUTER JOIN. See
+        <a href="#j-mysql-full">how to do it in MySQL</a> below.
+      </p>
+      <p class="sq-remember">Remember: FULL = nobody gets left behind.</p>
+
+      <p class="sq-trick-title">Quick JOIN memory trick</p>
+      <div class="sq-trick">
+        <div><b class="g" style="--i: 0">INNER</b><span>Only matching rows</span></div>
+        <div><b class="b" style="--i: 1">LEFT</b><span>All left + matching right</span></div>
+        <div><b class="p" style="--i: 2">RIGHT</b><span>All right + matching left</span></div>
+        <div><b class="g" style="--i: 3">FULL</b><span>Everything from both</span></div>
+      </div>
+
+      <h3 id="q26">26. What is the difference between UNION and UNION ALL?</h3>
+      <p>
+        Both stack two results on top of each other (a JOIN puts them side by
+        side). <b>UNION</b> removes repeated rows. <b>UNION ALL</b> keeps
+        everything.
+      </p>
+      <pre><code>SELECT name FROM DhakaOffice
+UNION            -- or UNION ALL
+SELECT name FROM RemoteTeam;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Dhaka office has Rahim, Karim, Sumon. Remote team has Sumon, Nadia. UNION ALL keeps five names including Sumon twice. In UNION the second Sumon gets crossed out and removed, leaving four."
+      >
+        <div class="sq-union">
+          <div class="sq-col">
+            <small>UNION ALL · 5 rows</small>
+            <span class="sq-chip" style="--i: 0">Rahim</span>
+            <span class="sq-chip" style="--i: 1">Karim</span>
+            <span class="sq-chip dup" style="--i: 2">Sumon</span>
+            <span class="sq-chip dup" style="--i: 3">Sumon</span>
+            <span class="sq-chip" style="--i: 4">Nadia</span>
+          </div>
+          <div class="sq-col">
+            <small>UNION · 4 rows</small>
+            <span class="sq-chip" style="--i: 0">Rahim</span>
+            <span class="sq-chip" style="--i: 1">Karim</span>
+            <span class="sq-chip dup" style="--i: 2">Sumon</span>
+            <span class="sq-chip dup gone">Sumon</span>
+            <span class="sq-chip" style="--i: 4">Nadia</span>
+          </div>
+        </div>
+        <p class="sq-cap">UNION ALL is faster because it doesn't look for repeats</p>
+      </div>
+      <p class="sq-remember">Remember: UNION = no repeats. UNION ALL = keep all.</p>
+
+      <p class="sq-trick-title">Quick memory trick</p>
+      <div class="sq-trick">
+        <div><b class="g" style="--i: 0">JOIN</b><span>Side by side (more columns)</span></div>
+        <div><b class="b" style="--i: 1">UNION</b><span>On top of each other, no repeats</span></div>
+        <div><b class="p" style="--i: 2">UNION ALL</b><span>On top of each other, keep repeats · faster</span></div>
+      </div>
+
+      <h3 id="q27">27. What is a subquery?</h3>
+      <p>
+        A subquery is a query inside another query. The inner one runs first,
+        and its answer is used by the outer one. Imagine: "Who earns more than
+        the average?" First you need the average.
+      </p>
+      <pre><code>SELECT name FROM Employees
+WHERE salary &gt; (SELECT AVG(salary) FROM Employees);</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="The inner query, SELECT AVG(salary), lights up and produces 47500. The value moves up into the outer query's empty slot. Then the result appears: Rahim, Sumon and Tania."
+      >
+        <div class="sq-subq">
+          <div class="sq-box">
+            <small>outer query</small>
+            SELECT name FROM Employees<br />
+            WHERE salary &gt; <span class="sq-slot"><span class="q">( ? )</span><span class="v">47500</span></span>
+          </div>
+          <div class="sq-box inner">
+            <small>inner query · runs first</small>
+            (SELECT AVG(salary) FROM Employees)
+            <span class="sq-val">= 47500 ↑</span>
+          </div>
+          <div class="sq-names">
+            <span class="sq-cap" style="margin: 0">result:</span>
+            <span class="sq-chip" style="--i: 0">Rahim</span>
+            <span class="sq-chip" style="--i: 1">Sumon</span>
+            <span class="sq-chip" style="--i: 2">Tania</span>
+          </div>
+        </div>
+      </div>
+      <p class="sq-remember">Remember: Subquery = a query inside another query. Inner runs first.</p>
+
+      <h3 id="q28">28. What is a correlated subquery?</h3>
+      <p>
+        A correlated subquery uses a value from the outer row, so it
+        logically runs <b>once for every row</b>. (The database may optimize
+        it, but that's the right way to think about it.) Example: "who earns more than the average
+        of <em>their own</em> department?"
+      </p>
+      <pre><code>SELECT name, salary
+FROM Employees e
+WHERE salary &gt; (
+  SELECT AVG(salary) FROM Employees
+  WHERE dept = e.dept       -- uses the outer row
+);</code></pre>
+      <p>
+        For Rahim it checks the CSE average, for Karim the EEE average, and so
+        on. See it animated in <a href="#q40">question 40</a>. It's powerful
+        but can be slow on big tables.
+      </p>
+      <p class="sq-remember">Remember: Normal subquery runs once. Correlated depends on each outer row.</p>
+
+      <h3 id="q29">29. What is the use of CASE WHEN?</h3>
+      <p>CASE WHEN is SQL's "if… else". It makes a new value based on a condition.</p>
+      <pre><code>SELECT name, salary,
+  CASE
+    WHEN salary &gt;= 55000 THEN 'High'
+    WHEN salary &gt;= 45000 THEN 'Medium'
+    ELSE 'Low'
+  END AS level
+FROM Employees;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Each salary gets a label popping in: Rahim 50000 Medium, Karim 40000 Low, Sumon 60000 High, Nadia 45000 Medium, Tania 55000 High, Jamal 35000 Low."
+      >
+        <table class="sq-tbl">
+          <thead><tr><th>name</th><th>salary</th><th>level</th></tr></thead>
+          <tbody>
+            <tr><td>Rahim</td><td>50000</td><td class="lab mid" style="--i: 0">Medium</td></tr>
+            <tr><td>Karim</td><td>40000</td><td class="lab lo" style="--i: 1">Low</td></tr>
+            <tr><td>Sumon</td><td>60000</td><td class="lab hi" style="--i: 2">High</td></tr>
+            <tr><td>Nadia</td><td>45000</td><td class="lab mid" style="--i: 3">Medium</td></tr>
+            <tr><td>Tania</td><td>55000</td><td class="lab hi" style="--i: 4">High</td></tr>
+            <tr><td>Jamal</td><td>35000</td><td class="lab lo" style="--i: 5">Low</td></tr>
+          </tbody>
+        </table>
+        <p class="sq-cap">checks top to bottom and stops at the first WHEN that's true</p>
+      </div>
+      <p class="sq-remember">Remember: CASE WHEN = if / else inside SQL.</p>
+
+      <h3 id="q30">30. What is the difference between DELETE, TRUNCATE, and DROP?</h3>
+      <p>
+        Imagine a notebook. DELETE erases some lines. TRUNCATE tears out every
+        page but keeps the cover. DROP throws the whole notebook away.
+      </p>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Three copies of a small table. DELETE WHERE dept is EEE: two rows fade. TRUNCATE: all rows fade but the headers stay. DROP: the whole table tilts and falls away."
+      >
+        <div class="sq-three">
+          <div>
+            <code>DELETE … WHERE dept='EEE'</code>
+            <table class="sq-tbl">
+              <thead><tr><th>name</th><th>dept</th></tr></thead>
+              <tbody>
+                <tr><td>Rahim</td><td>CSE</td></tr>
+                <tr class="del"><td>Karim</td><td>EEE</td></tr>
+                <tr class="del"><td>Jamal</td><td>EEE</td></tr>
+              </tbody>
+            </table>
+            <p class="sq-left">some rows gone · table stays</p>
+          </div>
+          <div>
+            <code>TRUNCATE TABLE …</code>
+            <table class="sq-tbl">
+              <thead><tr><th>name</th><th>dept</th></tr></thead>
+              <tbody>
+                <tr class="del"><td>Rahim</td><td>CSE</td></tr>
+                <tr class="del"><td>Karim</td><td>EEE</td></tr>
+                <tr class="del"><td>Jamal</td><td>EEE</td></tr>
+              </tbody>
+            </table>
+            <p class="sq-left">all rows gone · table stays</p>
+          </div>
+          <div>
+            <code>DROP TABLE …</code>
+            <table class="sq-tbl drop">
+              <thead><tr><th>name</th><th>dept</th></tr></thead>
+              <tbody>
+                <tr><td>Rahim</td><td>CSE</td></tr>
+                <tr><td>Karim</td><td>EEE</td></tr>
+                <tr><td>Jamal</td><td>EEE</td></tr>
+              </tbody>
+            </table>
+            <p class="sq-left">the table itself is gone</p>
+          </div>
+        </div>
+      </div>
+      <p class="sq-trick-title">Quick memory trick</p>
+      <div class="sq-trick">
+        <div><b class="o" style="--i: 0">DELETE</b><span>Erase some lines · WHERE allowed · slow</span></div>
+        <div><b class="p" style="--i: 1">TRUNCATE</b><span>Tear out all pages · keep the notebook · fast</span></div>
+        <div><b class="r" style="--i: 2">DROP</b><span>Throw the notebook away · table is gone</span></div>
+      </div>
+      <p class="sq-remember">Remember: DELETE = remove some rows. TRUNCATE = remove all rows. DROP = remove the entire table.</p>
+
+      <!-- ================= LEVEL 3 ================= -->
+
+      <h2 id="level3"><span class="sq-level l3">Level 3</span>Advanced (31–45)</h2>
+
+      <h3 id="q31">31. What is a CTE?</h3>
+      <p>
+        A CTE (Common Table Expression) is a named, temporary result you write
+        at the top with <code>WITH</code>, then use like a table. It makes long
+        queries easy to read, step by step.
+      </p>
+      <pre><code>WITH high_paid AS (
+  SELECT name, salary FROM Employees WHERE salary &gt; 50000
+)
+SELECT name FROM high_paid;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="First the WITH box lights up and builds a small temporary table called high_paid with Sumon and Tania. Then the main query lights up, reads from high_paid, and returns Sumon and Tania."
+      >
+        <div class="sq-subq">
+          <div class="sq-box inner" style="margin-left: 0">
+            <small>step 1 · WITH builds a temporary table</small>
+            <b>high_paid</b> = SELECT … WHERE salary &gt; 50000
+            <span class="sq-val">→ Sumon, Tania</span>
+          </div>
+          <div class="sq-box main">
+            <small>step 2 · main query uses it like a table</small>
+            SELECT name FROM <b>high_paid</b>
+          </div>
+          <div class="sq-names">
+            <span class="sq-cap" style="margin: 0">result:</span>
+            <span class="sq-chip" style="--i: 0">Sumon</span>
+            <span class="sq-chip" style="--i: 1">Tania</span>
+          </div>
+        </div>
+      </div>
+      <p class="sq-remember">Remember: CTE = give a subquery a name, then use it.</p>
+
+      <h3 id="q32">32. What is a recursive CTE?</h3>
+      <p>
+        A recursive CTE calls itself. It starts with one row (the
+        <b>anchor</b>), then keeps adding rows built from the previous one,
+        until a stop condition. It's used for trees, like employee → manager
+        chains, or for counting.
+      </p>
+      <pre><code>WITH RECURSIVE nums AS (
+  SELECT 1 AS n               -- anchor: start at 1
+  UNION ALL
+  SELECT n + 1 FROM nums      -- each new row = previous + 1
+  WHERE n &lt; 5                 -- stop at 5
+)
+SELECT n FROM nums;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Numbers appear one after another: 1 labeled start, then 2, 3, 4 and 5, each labeled plus 1 from the previous, and the loop stops at 5."
+      >
+        <div class="sq-recur">
+          <span style="--i: 0"><span class="sq-chip">1</span><small>start</small></span>
+          <span style="--i: 1"><i>+1 →</i></span>
+          <span style="--i: 1"><span class="sq-chip">2</span><small>from 1</small></span>
+          <span style="--i: 2"><i>+1 →</i></span>
+          <span style="--i: 2"><span class="sq-chip">3</span><small>from 2</small></span>
+          <span style="--i: 3"><i>+1 →</i></span>
+          <span style="--i: 3"><span class="sq-chip">4</span><small>from 3</small></span>
+          <span style="--i: 4"><i>+1 →</i></span>
+          <span style="--i: 4"><span class="sq-chip">5</span><small>stop</small></span>
+        </div>
+        <p class="sq-cap">anchor row, then repeat "+1" until WHERE n &lt; 5 is false</p>
+      </div>
+      <p class="sq-remember">Remember: Recursive CTE = start row + repeat step + stop rule.</p>
+
+      <h3 id="q33">33. What are window functions?</h3>
+      <p>
+        Window functions do a calculation across related rows but <b>keep every
+        row</b>. GROUP BY squashes rows into one; a window function doesn't.
+        You spot them by <code>OVER (…)</code>.
+      </p>
+      <pre><code>SELECT name, salary,
+  AVG(salary) OVER () AS company_avg
+FROM Employees;</code></pre>
+      <p>Every row stays, and each row also shows 47500 next to it.</p>
+      <p class="sq-remember">Remember: Window function = calculate, but don't squash rows.</p>
+
+      <h3 id="q34">34. Explain ROW_NUMBER(), RANK(), and DENSE_RANK().</h3>
+      <p>All three number rows in order. They differ only when there's a tie:</p>
+      <pre><code>SELECT name, score,
+  ROW_NUMBER() OVER (ORDER BY score DESC),
+  RANK()       OVER (ORDER BY score DESC),
+  DENSE_RANK() OVER (ORDER BY score DESC)
+FROM Results;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Scores: Rahim 90, Karim 85, Sumon 85, Nadia 80. ROW_NUMBER gives 1, 2, 3, 4. RANK gives 1, 2, 2, 4. DENSE_RANK gives 1, 2, 2, 3."
+      >
+        <table class="sq-tbl sq-rank">
+          <thead><tr><th>name</th><th>score</th><th>ROW_NUMBER</th><th>RANK</th><th>DENSE_RANK</th></tr></thead>
+          <tbody>
+            <tr><td>Rahim</td><td>90</td><td class="n" style="--d: 0.3s">1</td><td class="n" style="--d: 1s">1</td><td class="n" style="--d: 1.7s">1</td></tr>
+            <tr><td>Karim</td><td class="tie">85</td><td class="n" style="--d: 0.4s">2</td><td class="n tie" style="--d: 1.1s">2</td><td class="n tie" style="--d: 1.8s">2</td></tr>
+            <tr><td>Sumon</td><td class="tie">85</td><td class="n" style="--d: 0.5s">3</td><td class="n tie" style="--d: 1.2s">2</td><td class="n tie" style="--d: 1.9s">2</td></tr>
+            <tr><td>Nadia</td><td>80</td><td class="n" style="--d: 0.6s">4</td><td class="n" style="--d: 1.3s">4</td><td class="n" style="--d: 2s">3</td></tr>
+          </tbody>
+        </table>
+        <p class="sq-cap">tie at 85 · RANK skips 3 · DENSE_RANK doesn't skip</p>
+      </div>
+      <p class="sq-trick-title">Quick memory trick</p>
+      <div class="sq-trick">
+        <div><b class="g" style="--i: 0">ROW_NUMBER</b><span>1, 2, 3, 4 · always unique</span></div>
+        <div><b class="b" style="--i: 1">RANK</b><span>1, 2, 2, 4 · ties, then a gap</span></div>
+        <div><b class="p" style="--i: 2">DENSE_RANK</b><span>1, 2, 2, 3 · ties, no gap</span></div>
+      </div>
+
+      <h3 id="q35">35. What is PARTITION BY?</h3>
+      <p>
+        PARTITION BY splits rows into groups for a window function, and the
+        calculation <b>restarts</b> in each group. Like GROUP BY, but rows are
+        not squashed.
+      </p>
+      <pre><code>SELECT name, dept, salary,
+  RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS dept_rank
+FROM Employees;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Rows grouped by department. Rank numbers appear and restart at 1 in each department: CSE Sumon 1, Tania 2, Rahim 3; EEE Karim 1, Jamal 2; BBA Nadia 1."
+      >
+        <table class="sq-tbl">
+          <thead><tr><th>name</th><th>dept</th><th>salary</th><th>dept_rank</th></tr></thead>
+          <tbody>
+            <tr><td>Sumon</td><td class="k1">CSE</td><td>60000</td><td class="rk" style="--d: 0.2s">1</td></tr>
+            <tr><td>Tania</td><td class="k1">CSE</td><td>55000</td><td class="rk" style="--d: 0.5s">2</td></tr>
+            <tr><td>Rahim</td><td class="k1">CSE</td><td>50000</td><td class="rk" style="--d: 0.8s">3</td></tr>
+            <tr class="cut"><td>Karim</td><td class="k2">EEE</td><td>40000</td><td class="rk" style="--d: 1.3s">1</td></tr>
+            <tr><td>Jamal</td><td class="k2">EEE</td><td>35000</td><td class="rk" style="--d: 1.6s">2</td></tr>
+            <tr class="cut"><td>Nadia</td><td class="k3">BBA</td><td>45000</td><td class="rk" style="--d: 2.1s">1</td></tr>
+          </tbody>
+        </table>
+        <p class="sq-cap">the count starts again at 1 for every dept</p>
+      </div>
+      <p class="sq-remember">Remember: PARTITION BY = restart the count for each group.</p>
+
+      <h3 id="q36">36. What is the difference between RANK() and ROW_NUMBER()?</h3>
+      <p>
+        <b>ROW_NUMBER</b> always gives a unique number, even for ties (1, 2,
+        3, 4). <b>RANK</b> gives tied rows the same number and then skips (1,
+        2, 2, 4). Use ROW_NUMBER to pick exactly one row; use RANK for "who
+        came 2nd" when ties are allowed.
+      </p>
+      <p class="sq-remember">Remember: ROW_NUMBER = seat numbers. RANK = race positions.</p>
+
+      <h3 id="q37">37. How do you find the second-highest salary?</h3>
+      <p><b>Way 1</b>, the max below the max:</p>
+      <pre><code>SELECT MAX(salary) FROM Employees
+WHERE salary &lt; (SELECT MAX(salary) FROM Employees);</code></pre>
+      <p><b>Way 2</b>, DENSE_RANK (also works for 3rd, 4th, Nth):</p>
+      <pre><code>SELECT salary FROM (
+  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS r
+  FROM Employees
+) t
+WHERE r = 2;</code></pre>
+      <p>Both return <b>55000</b> (Tania). The highest is 60000, so the one just below it is 55000.</p>
+      <p>
+        Note: both return the second-highest <b>distinct</b> salary. If two
+        people earned 60000, the answer is still 55000, not the second 60000.
+        If you want the second <em>row</em> instead, use ROW_NUMBER.
+      </p>
+      <p class="sq-remember">Remember: Second highest = biggest one below the biggest.</p>
+
+      <h3 id="q38">38. How do you find duplicate records?</h3>
+      <p>Group by the column, then keep groups with more than one row.</p>
+      <pre><code>SELECT email, COUNT(*)
+FROM Users
+GROUP BY email
+HAVING COUNT(*) &gt; 1;</code></pre>
+      <table class="sq-tbl">
+        <thead><tr><th>email</th><th>COUNT(*)</th></tr></thead>
+        <tbody><tr><td>a@mail.com</td><td>2</td></tr><tr><td>b@mail.com</td><td>2</td></tr></tbody>
+      </table>
+      <p class="sq-remember">Remember: Duplicates = GROUP BY + HAVING COUNT(*) &gt; 1.</p>
+
+      <h3 id="q39">39. How do you delete duplicate records?</h3>
+      <p>
+        Number each copy with ROW_NUMBER, partitioned by the duplicated column.
+        Keep number 1, delete the rest.
+      </p>
+      <pre><code>WITH numbered AS (
+  SELECT id,
+    ROW_NUMBER() OVER (PARTITION BY email ORDER BY id) AS rn
+  FROM Users
+)
+DELETE FROM Users
+WHERE id IN (SELECT id FROM numbered WHERE rn &gt; 1);</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="A Users table with five rows. Row numbers appear per email: the second copies of a@mail.com and b@mail.com get number 2, flash red and are deleted. Three rows are left."
+      >
+        <table class="sq-tbl">
+          <thead><tr><th>id</th><th>email</th><th>rn</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>a@mail.com</td><td class="rn" style="--d: 0.2s">1</td></tr>
+            <tr><td>2</td><td>b@mail.com</td><td class="rn" style="--d: 0.4s">1</td></tr>
+            <tr class="copy"><td>3</td><td>a@mail.com</td><td class="rn two" style="--d: 0.6s">2</td></tr>
+            <tr><td>4</td><td>c@mail.com</td><td class="rn" style="--d: 0.8s">1</td></tr>
+            <tr class="copy"><td>5</td><td>b@mail.com</td><td class="rn two" style="--d: 1s">2</td></tr>
+          </tbody>
+        </table>
+        <p class="sq-cap">rn &gt; 1 = an extra copy · the first copy of each email stays</p>
+      </div>
+      <p>
+        <b>Careful:</b> DELETE syntax with a CTE varies between MySQL,
+        PostgreSQL and SQL Server. In MySQL, for example, you can't select from
+        the same table you're deleting from, so you wrap the subquery in one
+        more SELECT. Always run the SELECT part first to preview which rows will
+        be deleted.
+      </p>
+      <p class="sq-remember">Remember: Number the copies, keep #1, delete the rest.</p>
+
+      <h3 id="q40">40. How do you find employees earning more than their department average?</h3>
+      <p>Compare each person with the average of <em>their own</em> department (a correlated subquery):</p>
+      <pre><code>SELECT name, dept, salary
+FROM Employees e
+WHERE salary &gt; (
+  SELECT AVG(salary) FROM Employees WHERE dept = e.dept
+);</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Department averages appear: CSE 55000, EEE 37500, BBA 45000. Then each row is compared with its own department: Sumon 60000 in CSE and Karim 40000 in EEE are above average and turn green. The others fade."
+      >
+        <div class="sq-avgs">
+          <span class="sq-chip cse" style="--i: 0">CSE avg 55000</span>
+          <span class="sq-chip eee" style="--i: 1">EEE avg 37500</span>
+          <span class="sq-chip bba" style="--i: 2">BBA avg 45000</span>
+        </div>
+        <table class="sq-tbl">
+          <thead><tr><th>name</th><th>dept</th><th>salary</th></tr></thead>
+          <tbody>
+            <tr class="below"><td>Rahim</td><td class="k1">CSE</td><td>50000</td></tr>
+            <tr class="above"><td>Karim</td><td class="k2">EEE</td><td>40000</td></tr>
+            <tr class="above"><td>Sumon</td><td class="k1">CSE</td><td>60000</td></tr>
+            <tr class="below"><td>Nadia</td><td class="k3">BBA</td><td>45000</td></tr>
+            <tr class="below"><td>Tania</td><td class="k1">CSE</td><td>55000</td></tr>
+            <tr class="below"><td>Jamal</td><td class="k2">EEE</td><td>35000</td></tr>
+          </tbody>
+        </table>
+        <p class="sq-cap">
+          Karim earns less than Rahim, but more than <em>his</em> dept average.
+          Tania and Nadia are exactly at average, not above.
+        </p>
+      </div>
+      <p class="sq-remember">Remember: Compare each row with its own group's average.</p>
+
+      <h3 id="q41">41. What is an index?</h3>
+      <p>
+        An index is like the index page at the back of a book. Instead of
+        reading every page to find "JOIN", you look it up and jump straight to
+        the right page.
+      </p>
+      <pre><code>CREATE INDEX idx_salary ON Employees(salary);</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Looking for row 10. Without an index, a highlight checks cells 1 to 12 one by one: 12 rows checked. With an index, three jumps: 1 to 12, then 7 to 12, then row 10: 3 steps."
+      >
+        <div class="sq-lane">
+          <span>no index</span>
+          <div>
+            <div class="sq-cells">
+              <i style="--i: 0">1</i><i style="--i: 1">2</i><i style="--i: 2">3</i><i style="--i: 3">4</i><i style="--i: 4">5</i><i style="--i: 5">6</i><i style="--i: 6">7</i><i style="--i: 7">8</i><i style="--i: 8">9</i><i class="hit">10</i><i style="--i: 10">11</i><i style="--i: 11">12</i>
+            </div>
+            <span class="sq-count late">checked all 12 rows</span>
+          </div>
+        </div>
+        <div class="sq-lane">
+          <span>with index</span>
+          <div>
+            <div class="sq-tree">
+              <span class="sq-chip" style="--d: 0.4s">1–12</span><i>→</i>
+              <span class="sq-chip" style="--d: 0.9s">7–12</span><i>→</i>
+              <span class="sq-chip" style="--d: 1.4s">row 10</span>
+            </div>
+            <span class="sq-count" style="--d: 1.6s">3 steps</span>
+          </div>
+        </div>
+        <p class="sq-cap">a B-tree index lets the database skip most rows instead of checking every one</p>
+      </div>
+      <p>
+        The cost: every INSERT, UPDATE and DELETE must update the index too,
+        and it uses disk space. So index the columns you search, join or sort
+        on often, not every column.
+      </p>
+      <p class="sq-remember">Remember: Index = book index. Faster reads, but extra work on every write.</p>
+
+      <h3 id="q42">42. What is database normalization?</h3>
+      <p>
+        Normalization means organizing tables to avoid duplicate data and keep
+        data accurate. Imagine this table:
+      </p>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Mr. Ali appears twice for the SQL course. The two copies flash red. Then one copy is changed to Mr. Aly while the other still says Mr. Ali, so the table disagrees with itself."
+      >
+        <table class="sq-tbl">
+          <thead><tr><th>Student</th><th>Course</th><th>Teacher</th></tr></thead>
+          <tbody>
+            <tr><td>Rahim</td><td>SQL</td><td class="sq-dup">Mr. Ali</td></tr>
+            <tr>
+              <td>Karim</td><td>SQL</td>
+              <td class="sq-dup"><span class="sq-swap"><span class="old">Mr. Ali</span><span class="new">Mr. Aly</span></span></td>
+            </tr>
+            <tr><td>Sumon</td><td>Python</td><td>Mr. Khan</td></tr>
+          </tbody>
+        </table>
+        <p class="sq-warn">One row was fixed, one wasn't. Who teaches SQL now?</p>
+      </div>
+      <p>
+        Problem: Mr. Ali's name is repeated. If you update one copy and miss
+        the other, the data disagrees. Normalization fixes this in steps:
+      </p>
+
+      <h3 id="1nf">1NF: one cell = one value</h3>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Wrong: Rahim has 'SQL, Python' in one cell. Correct: two rows, Rahim SQL and Rahim Python."
+      >
+        <p class="sq-stepbar"><span>✗ wrong: two values in one cell</span><span>✓ correct</span></p>
+        <div class="sq-morph">
+          <div class="sq-before">
+            <table class="sq-tbl">
+              <thead><tr><th>Student</th><th>Subjects</th></tr></thead>
+              <tbody><tr><td>Rahim</td><td class="sq-dup">SQL, Python</td></tr></tbody>
+            </table>
+          </div>
+          <div class="sq-after">
+            <table class="sq-tbl">
+              <thead><tr><th>Student</th><th>Subject</th></tr></thead>
+              <tbody><tr><td>Rahim</td><td>SQL</td></tr><tr><td>Rahim</td><td>Python</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="sq-remember">Remember: 1NF = no multiple values in one cell.</p>
+
+      <h3 id="2nf">2NF: depend on the whole key</h3>
+      <p>
+        The table must already be in 1NF, and every non-key column must depend
+        on the <b>whole</b> key (the candidate key), not just part of it. This
+        only matters when the key has more than one column. Here the key is
+        (Student_ID, Course_ID). Student_Name needs only
+        Student_ID, and Course_Name needs only Course_ID. So split them into
+        Students, Courses and Enrollments.
+      </p>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Before: one table with Student_ID, Course_ID, Student_Name and Course_Name, colored to show which half of the key each name needs. After: three tables, Students, Courses and Enrollments."
+      >
+        <p class="sq-stepbar"><span>✗ names depend on half the key</span><span>✓ after 2NF</span></p>
+        <div class="sq-morph">
+          <div class="sq-before">
+            <table class="sq-tbl">
+              <thead><tr><th class="k1">Student_ID</th><th class="k2">Course_ID</th><th class="k1">Student_Name</th><th class="k2">Course_Name</th></tr></thead>
+              <tbody>
+                <tr><td class="k1">1</td><td class="k2">101</td><td class="k1">Rahim</td><td class="k2">SQL</td></tr>
+                <tr><td class="k1">1</td><td class="k2">102</td><td class="k1 sq-dup">Rahim</td><td class="k2">Python</td></tr>
+                <tr><td class="k1">2</td><td class="k2">101</td><td class="k1">Karim</td><td class="k2 sq-dup">SQL</td></tr>
+              </tbody>
+            </table>
+            <p class="sq-dep"><span class="k1">Student_Name</span> ← needs only Student_ID</p>
+            <p class="sq-dep" style="--d: 0.6s"><span class="k2">Course_Name</span> ← needs only Course_ID</p>
+          </div>
+          <div class="sq-after">
+            <table class="sq-tbl" style="--i: 0">
+              <caption>Students</caption>
+              <thead><tr><th class="k1">Student_ID</th><th>Name</th></tr></thead>
+              <tbody><tr><td>1</td><td>Rahim</td></tr><tr><td>2</td><td>Karim</td></tr></tbody>
+            </table>
+            <table class="sq-tbl" style="--i: 1">
+              <caption>Courses</caption>
+              <thead><tr><th class="k2">Course_ID</th><th>Name</th></tr></thead>
+              <tbody><tr><td>101</td><td>SQL</td></tr><tr><td>102</td><td>Python</td></tr></tbody>
+            </table>
+            <table class="sq-tbl" style="--i: 2">
+              <caption>Enrollments</caption>
+              <thead><tr><th class="k1">Student_ID</th><th class="k2">Course_ID</th></tr></thead>
+              <tbody><tr><td>1</td><td>101</td></tr><tr><td>1</td><td>102</td></tr><tr><td>2</td><td>101</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="sq-remember">Remember: 2NF = depend on the whole key.</p>
+
+      <h3 id="3nf">3NF: only the key, nothing else</h3>
+      <p>
+        Normal columns should not depend on other normal columns. Here
+        Student_ID decides Dept_ID, and Dept_ID decides Dept_Name. So move
+        Department into its own table.
+      </p>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Before: Students with Dept_ID and Dept_Name, where CSE repeats. A chain lights up: Student_ID, then Dept_ID, then Dept_Name. After: Students with Dept_ID, plus a separate Departments table."
+      >
+        <p class="sq-stepbar"><span>✗ a chain of dependencies</span><span>✓ after 3NF</span></p>
+        <div class="sq-morph">
+          <div class="sq-before">
+            <table class="sq-tbl">
+              <thead><tr><th class="k1">Student_ID</th><th>Name</th><th class="k3">Dept_ID</th><th class="k3">Dept_Name</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Rahim</td><td class="k3">10</td><td class="k3">CSE</td></tr>
+                <tr><td>2</td><td>Karim</td><td class="k3">10</td><td class="k3 sq-dup">CSE</td></tr>
+                <tr><td>3</td><td>Sumon</td><td class="k3">20</td><td class="k3">EEE</td></tr>
+              </tbody>
+            </table>
+            <div class="sq-chain">
+              <span style="--i: 0">Student_ID</span><i>→</i>
+              <span style="--i: 1">Dept_ID</span><i>→</i>
+              <span style="--i: 2">Dept_Name</span>
+            </div>
+          </div>
+          <div class="sq-after">
+            <table class="sq-tbl" style="--i: 0">
+              <caption>Students</caption>
+              <thead><tr><th class="k1">Student_ID</th><th>Name</th><th class="k3">Dept_ID</th></tr></thead>
+              <tbody><tr><td>1</td><td>Rahim</td><td>10</td></tr><tr><td>2</td><td>Karim</td><td>10</td></tr><tr><td>3</td><td>Sumon</td><td>20</td></tr></tbody>
+            </table>
+            <table class="sq-tbl" style="--i: 1">
+              <caption>Departments</caption>
+              <thead><tr><th class="k3">Dept_ID</th><th>Name</th></tr></thead>
+              <tbody><tr><td>10</td><td>CSE</td></tr><tr><td>20</td><td>EEE</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="sq-remember">Remember: 3NF = non-key columns depend ONLY on the key.</p>
+
+      <p class="sq-trick-title">Normalization memory chart</p>
+      <div class="sq-trick">
+        <div><b class="g" style="--i: 0">1NF</b><span>One cell = one value · atomic values</span></div>
+        <div><b class="b" style="--i: 1">2NF</b><span>Whole key dependency · no partial dependency</span></div>
+        <div><b class="p" style="--i: 2">3NF</b><span>Only the key · no transitive dependency</span></div>
+      </div>
+
+      <h3 id="q43">43. What are transactions?</h3>
+      <p>
+        A transaction is a group of changes that must <b>all</b> succeed or
+        <b>all</b> fail. Imagine a bank transfer: money must never leave
+        Rahim without reaching Karim.
+      </p>
+      <pre><code>BEGIN;
+UPDATE accounts SET balance = balance - 100 WHERE name = 'Rahim';
+UPDATE accounts SET balance = balance + 100 WHERE name = 'Karim';
+COMMIT;</code></pre>
+      <p>Transactions follow <b>ACID</b>:</p>
+      <ul>
+        <li><b>A</b>tomic: all or nothing</li>
+        <li><b>C</b>onsistent: rules stay true before and after</li>
+        <li><b>I</b>solated: transactions at the same time don't mix</li>
+        <li><b>D</b>urable: once saved, it survives a crash</li>
+      </ul>
+      <p class="sq-remember">Remember: Transaction = all or nothing. ACID.</p>
+
+      <h3 id="q44">44. Explain COMMIT and ROLLBACK.</h3>
+      <p>
+        <b>COMMIT</b> saves all changes of the transaction for good.
+        <b>ROLLBACK</b> cancels them all, like they never happened. If
+        something crashes before COMMIT, the database rolls back by itself.
+      </p>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="First try: 100 is taken from Rahim, 500 becomes 400, then a crash flashes red before Karim gets it, and ROLLBACK puts Rahim back to 500. Second try: Rahim goes to 400, Karim goes from 300 to 400, and COMMIT saves both."
+      >
+        <div class="sq-bank">
+          <div class="sq-acct crash">
+            <small>Rahim</small>
+            <span class="sq-money"><span class="r500">500</span><span class="r400">400</span></span>
+          </div>
+          <span class="sq-wire">→ 100 →</span>
+          <div class="sq-acct k">
+            <small>Karim</small>
+            <span class="sq-money"><span class="k300">300</span><span class="k400">400</span></span>
+          </div>
+        </div>
+        <div class="sq-says bank">
+          <p><b>BEGIN</b> · take 100 from Rahim: 500 → 400</p>
+          <p><b>⚡ crash!</b> · power goes out before Karim gets the money</p>
+          <p><b>ROLLBACK</b> · Rahim is back to 500. No money vanished.</p>
+          <p><b>try again</b> · take 100 from Rahim, give 100 to Karim</p>
+          <p><b>COMMIT ✓</b> · both changes are saved together</p>
+        </div>
+      </div>
+      <p class="sq-trick-title">Quick memory trick</p>
+      <div class="sq-trick">
+        <div><b class="g" style="--i: 0">COMMIT</b><span>Save every change for good</span></div>
+        <div><b class="r" style="--i: 1">ROLLBACK</b><span>Undo every change, like it never happened</span></div>
+      </div>
+
+      <h3 id="q45">45. How do you optimize a slow SQL query?</h3>
+      <p>Start by asking the database how it runs the query:</p>
+      <pre><code>EXPLAIN SELECT * FROM Employees WHERE salary &gt; 50000;</code></pre>
+      <p>If it says "full table scan" on a big table, that's your first clue. Then check:</p>
+      <ol>
+        <li><b>Add an index</b> on columns used in WHERE, JOIN and ORDER BY (question 41).</li>
+        <li><b>Select only the columns you need</b>, not <code>SELECT *</code>.</li>
+        <li><b>Filter early</b> with WHERE, so fewer rows reach GROUP BY and JOIN.</li>
+        <li><b>Don't wrap indexed columns in functions</b>. <code>WHERE YEAR(created) = 2026</code> can't use the index; <code>WHERE created &gt;= '2026-01-01'</code> can.</li>
+        <li><b>Avoid a leading %</b> in LIKE. <code>LIKE '%im'</code> can't use an index; <code>LIKE 'Ra%'</code> can.</li>
+        <li><b>Use LIMIT</b> when you only need a few rows.</li>
+        <li><b>Replace slow correlated subqueries</b> with a JOIN where possible.</li>
+      </ol>
+      <p class="sq-remember">Remember: EXPLAIN first, then index, filter early, fetch less.</p>
+
+      <!-- ================= JOIN QUESTIONS ================= -->
+
+      <h2 id="joins"><span class="sq-level l2">JOINs</span>SQL JOIN Questions</h2>
+      <p>
+        JOINs get their own section because interviewers love them. These use
+        the same Students and Marks tables from <a href="#q22">question 22</a>.
+      </p>
+
+      <h3 id="j-no-match">How do you find students who have no marks?</h3>
+      <p>
+        Use a LEFT JOIN, then keep only the rows where the right side is NULL.
+        NULL there means "no match was found". This trick is called an
+        <b>anti-join</b>.
+      </p>
+      <pre><code>SELECT s.name
+FROM Students s
+LEFT JOIN Marks m ON s.id = m.student_id
+WHERE m.student_id IS NULL;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="The LEFT JOIN result has Rahim 85, Karim 90 and Sumon NULL. Then the filter WHERE marks IS NULL appears: Rahim and Karim fade, and Sumon lights up green as the only student without marks."
+      >
+        <table class="sq-tbl">
+          <caption>LEFT JOIN result</caption>
+          <thead><tr><th>name</th><th>marks</th></tr></thead>
+          <tbody>
+            <tr class="below"><td>Rahim</td><td>85</td></tr>
+            <tr class="below"><td>Karim</td><td>90</td></tr>
+            <tr class="above"><td>Sumon</td><td class="sq-null">NULL</td></tr>
+          </tbody>
+        </table>
+        <p class="sq-gate late">WHERE m.student_id IS NULL · keep only the rows that found no match</p>
+      </div>
+      <p>Result: <b>Sumon</b>. The same trick finds customers with no orders, or products never sold.</p>
+      <p class="sq-remember">Remember: LEFT JOIN + IS NULL = rows with no match.</p>
+
+      <h3 id="j-where-on">In a LEFT JOIN, what changes if a filter goes in WHERE instead of ON?</h3>
+      <p>
+        A filter in <b>ON</b> only decides what counts as a match. Every left
+        row still stays. A filter in <b>WHERE</b> runs after the join and
+        throws rows away, including the NULL ones. So your LEFT JOIN quietly
+        becomes an INNER JOIN.
+      </p>
+      <pre><code>-- filter in ON: all students stay
+SELECT name, marks FROM Students s
+LEFT JOIN Marks m ON s.id = m.student_id AND m.marks &gt; 85;
+
+-- filter in WHERE: only Karim stays
+SELECT name, marks FROM Students s
+LEFT JOIN Marks m ON s.id = m.student_id
+WHERE m.marks &gt; 85;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Two results side by side. Filter in ON: all three students stay, Rahim and Sumon get NULL marks and Karim keeps 90. Filter in WHERE: Rahim and Sumon fade out and only Karim 90 is left, so the LEFT JOIN acted like an INNER JOIN."
+      >
+        <div class="sq-pair">
+          <div>
+            <small>filter in ON · 3 rows</small>
+            <table class="sq-tbl">
+              <thead><tr><th>name</th><th>marks</th></tr></thead>
+              <tbody>
+                <tr><td>Rahim</td><td class="nul" style="--d: 0.4s">NULL</td></tr>
+                <tr><td>Karim</td><td>90</td></tr>
+                <tr><td>Sumon</td><td class="nul" style="--d: 0.8s">NULL</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <small>filter in WHERE · 1 row</small>
+            <table class="sq-tbl">
+              <thead><tr><th>name</th><th>marks</th></tr></thead>
+              <tbody>
+                <tr class="below"><td>Rahim</td><td>85</td></tr>
+                <tr class="above"><td>Karim</td><td>90</td></tr>
+                <tr class="below"><td>Sumon</td><td class="sq-null">NULL</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="sq-cap">same filter (marks &gt; 85), different place, different answer</p>
+      </div>
+      <p class="sq-remember">Remember: ON = how to match. WHERE = what to keep. Filters on the right table in WHERE kill the LEFT JOIN.</p>
+
+      <h3 id="j-self">What is a SELF JOIN?</h3>
+      <p>
+        A SELF JOIN joins a table to <b>itself</b>. You give it two short names
+        (aliases), so SQL treats it like two tables. Classic example: every
+        employee and their manager, when both live in the same table.
+      </p>
+      <pre><code>SELECT e.name AS employee, m.name AS manager
+FROM Employees e
+LEFT JOIN Employees m ON e.manager_id = m.id;</code></pre>
+      <div
+        class="sq-viz sq-jb"
+        role="img"
+        aria-label="SELF JOIN: the Employees table is used twice, once as employees and once as managers. Karim and Sumon pair with Rahim, Nadia pairs with Karim, and Rahim has no manager so he gets NULL."
+      >
+        <div class="sq-tables" style="margin-top: 0">
+          <table class="sq-tbl">
+            <caption>Employees AS e</caption>
+            <thead><tr><th>id</th><th>name</th><th>manager_id</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>2</td><td>Karim</td><td>1</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>3</td><td>Sumon</td><td>1</td></tr>
+              <tr class="src" style="--d: 1.8s"><td>4</td><td>Nadia</td><td>2</td></tr>
+              <tr class="src" style="--d: 2.5s"><td>1</td><td>Rahim</td><td class="sq-null" style="--d: 2.5s">NULL</td></tr>
+            </tbody>
+          </table>
+          <table class="sq-tbl">
+            <caption>Employees AS m</caption>
+            <thead><tr><th>id</th><th>name</th></tr></thead>
+            <tbody>
+              <tr class="src long" style="--d: 0.4s"><td>1</td><td>Rahim</td></tr>
+              <tr class="src" style="--d: 1.8s"><td>2</td><td>Karim</td></tr>
+              <tr class="drop"><td>3</td><td>Sumon</td></tr>
+              <tr class="drop"><td>4</td><td>Nadia</td></tr>
+            </tbody>
+          </table>
+          <span class="sq-arrow">→</span>
+          <table class="sq-tbl res">
+            <caption>Result</caption>
+            <thead><tr><th>employee</th><th>manager</th></tr></thead>
+            <tbody>
+              <tr style="--d: 0.4s"><td>Karim</td><td>Rahim</td></tr>
+              <tr style="--d: 1.1s"><td>Sumon</td><td>Rahim</td></tr>
+              <tr style="--d: 1.8s"><td>Nadia</td><td>Karim</td></tr>
+              <tr style="--d: 2.5s"><td>Rahim</td><td class="nul" style="--d: 2.5s">NULL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sq-cap">one table, two nicknames: e = the employee, m = the manager</p>
+      </div>
+      <p class="sq-remember">Remember: SELF JOIN = same table, two nicknames.</p>
+
+      <h3 id="j-cross">What is a CROSS JOIN?</h3>
+      <p>
+        A CROSS JOIN pairs <b>every</b> row of one table with <b>every</b> row
+        of the other. There is no ON. Useful for "every size in every color";
+        dangerous on big tables (1,000 × 1,000 = 1,000,000 rows).
+      </p>
+      <pre><code>SELECT size, color
+FROM Sizes
+CROSS JOIN Colors;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="Three sizes, S, M and L, times two colors, Red and Blue. The six combinations appear one by one in a grid: S Red, M Red, L Red, S Blue, M Blue, L Blue."
+      >
+        <div class="sq-cross">
+          <span class="sq-chip" style="--i: 0">S · Red</span>
+          <span class="sq-chip" style="--i: 1">M · Red</span>
+          <span class="sq-chip" style="--i: 2">L · Red</span>
+          <span class="sq-chip" style="--i: 3">S · Blue</span>
+          <span class="sq-chip" style="--i: 4">M · Blue</span>
+          <span class="sq-chip" style="--i: 5">L · Blue</span>
+        </div>
+        <p class="sq-cap">3 sizes × 2 colors = 6 rows · no ON, every row meets every row</p>
+      </div>
+      <p class="sq-remember">Remember: CROSS JOIN = everyone meets everyone. Rows = A × B.</p>
+
+      <h3 id="j-extra">Why did my JOIN return more rows than I expected?</h3>
+      <p>
+        Because the match is <b>one-to-many</b>. If one student has three
+        marks, that student's row is repeated three times, once for each mark.
+        This is normal, but it surprises people when they SUM or COUNT later.
+      </p>
+      <pre><code>SELECT name, marks
+FROM Students
+JOIN Marks ON Students.id = Marks.student_id;</code></pre>
+      <div
+        class="sq-viz sq-jb"
+        role="img"
+        aria-label="One-to-many: Rahim has three marks and Karim has one. Rahim's row glows and pairs with 85, 78 and 92, so Rahim appears three times in the result. Karim pairs with 90. Four rows come back, not two."
+      >
+        <div class="sq-tables" style="margin-top: 0">
+          <table class="sq-tbl">
+            <caption>Students</caption>
+            <thead><tr><th>id</th><th>name</th></tr></thead>
+            <tbody>
+              <tr class="src long" style="--d: 0.4s"><td>1</td><td>Rahim</td></tr>
+              <tr class="src" style="--d: 2.5s"><td>2</td><td>Karim</td></tr>
+            </tbody>
+          </table>
+          <table class="sq-tbl">
+            <caption>Marks</caption>
+            <thead><tr><th>student_id</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 0.4s"><td>1</td><td>85</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>1</td><td>78</td></tr>
+              <tr class="src" style="--d: 1.8s"><td>1</td><td>92</td></tr>
+              <tr class="src" style="--d: 2.5s"><td>2</td><td>90</td></tr>
+            </tbody>
+          </table>
+          <span class="sq-arrow">→</span>
+          <table class="sq-tbl res">
+            <caption>Result</caption>
+            <thead><tr><th>name</th><th>marks</th></tr></thead>
+            <tbody>
+              <tr style="--d: 0.4s"><td class="rep">Rahim</td><td>85</td></tr>
+              <tr style="--d: 1.1s"><td class="rep">Rahim</td><td>78</td></tr>
+              <tr style="--d: 1.8s"><td class="rep">Rahim</td><td>92</td></tr>
+              <tr style="--d: 2.5s"><td>Karim</td><td>90</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sq-cap">2 students in, 4 rows out · Rahim repeats once for each of his marks</p>
+      </div>
+      <p>Need one row per student? Group after the join: <code>GROUP BY name</code> with <code>AVG(marks)</code> or <code>COUNT(*)</code>.</p>
+      <p class="sq-remember">Remember: One-to-many JOIN = the "one" side repeats.</p>
+
+      <h3 id="j-mysql-full">How do you do a FULL OUTER JOIN in MySQL?</h3>
+      <p>
+        MySQL doesn't have FULL OUTER JOIN. So you run a LEFT JOIN and a RIGHT
+        JOIN and stack them with <b>UNION</b>. UNION removes the rows that both
+        halves share.
+      </p>
+      <pre><code>SELECT name, marks FROM Students
+LEFT JOIN Marks ON Students.id = Marks.student_id
+UNION
+SELECT name, marks FROM Students
+RIGHT JOIN Marks ON Students.id = Marks.student_id;</code></pre>
+      <div
+        class="sq-viz"
+        role="img"
+        aria-label="The LEFT JOIN gives Rahim 85, Karim 90 and Sumon NULL. The RIGHT JOIN gives Rahim 85, Karim 90 and NULL 70. When UNION stacks them, the repeated Rahim 85 and Karim 90 rows are crossed out, leaving four rows."
+      >
+        <div class="sq-distinct">
+          <small>LEFT →</small>
+          <span class="sq-chip cse">Rahim 85</span>
+          <span class="sq-chip cse">Karim 90</span>
+          <span class="sq-chip cse">Sumon NULL</span>
+          <small>RIGHT →</small>
+          <span class="sq-chip eee rep">Rahim 85</span>
+          <span class="sq-chip eee rep">Karim 90</span>
+          <span class="sq-chip eee">NULL 70</span>
+        </div>
+        <p class="sq-cap">UNION stacks both and drops the repeats · 4 rows, the same as FULL OUTER JOIN</p>
+      </div>
+      <p class="sq-remember">Remember: FULL in MySQL = LEFT + RIGHT + UNION.</p>
+
+      <h3 id="j-three">How do you join three tables?</h3>
+      <p>
+        Just add another JOIN. Each JOIN connects one more table. A common case
+        is a "middle" table that links two others, like Enrollments linking
+        Students and Courses.
+      </p>
+      <pre><code>SELECT s.name, c.title
+FROM Students s
+JOIN Enrollments e ON s.id = e.student_id
+JOIN Courses c     ON e.course_id = c.id
+WHERE s.name = 'Rahim';</code></pre>
+      <div
+        class="sq-viz sq-jb"
+        role="img"
+        aria-label="Joining three tables: Rahim's row in Students glows, then his two rows in Enrollments, then the matching courses SQL and Python, and finally the result rows Rahim SQL and Rahim Python appear."
+      >
+        <div class="sq-tables" style="margin-top: 0">
+          <table class="sq-tbl">
+            <caption>Students</caption>
+            <thead><tr><th>id</th><th>name</th></tr></thead>
+            <tbody>
+              <tr class="src long" style="--d: 0.4s"><td>1</td><td>Rahim</td></tr>
+              <tr class="drop"><td>2</td><td>Karim</td></tr>
+            </tbody>
+          </table>
+          <table class="sq-tbl">
+            <caption>Enrollments</caption>
+            <thead><tr><th>student_id</th><th>course_id</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 1.1s"><td>1</td><td>101</td></tr>
+              <tr class="src" style="--d: 1.1s"><td>1</td><td>102</td></tr>
+              <tr class="drop"><td>2</td><td>101</td></tr>
+            </tbody>
+          </table>
+          <table class="sq-tbl">
+            <caption>Courses</caption>
+            <thead><tr><th>id</th><th>title</th></tr></thead>
+            <tbody>
+              <tr class="src" style="--d: 1.8s"><td>101</td><td>SQL</td></tr>
+              <tr class="src" style="--d: 1.8s"><td>102</td><td>Python</td></tr>
+            </tbody>
+          </table>
+          <span class="sq-arrow">→</span>
+          <table class="sq-tbl res">
+            <caption>Result</caption>
+            <thead><tr><th>name</th><th>title</th></tr></thead>
+            <tbody>
+              <tr style="--d: 2.5s"><td>Rahim</td><td>SQL</td></tr>
+              <tr style="--d: 2.5s"><td>Rahim</td><td>Python</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sq-cap">Students → Enrollments → Courses: each JOIN adds one more hop</p>
+      </div>
+      <p class="sq-remember">Remember: One JOIN per extra table. Follow the IDs like a chain.</p>
+
+      <p class="sq-trick-title">Which JOIN should I use?</p>
+      <div class="sq-trick">
+        <div><b class="g" style="--i: 0">INNER</b><span>Only rows that match</span></div>
+        <div><b class="b" style="--i: 1">LEFT</b><span>All of the main table, extra info if it exists</span></div>
+        <div><b class="r" style="--i: 2">LEFT + IS NULL</b><span>Rows that have no match</span></div>
+        <div><b class="g" style="--i: 3">FULL</b><span>Everything from both sides</span></div>
+        <div><b class="o" style="--i: 0">CROSS</b><span>Every combination</span></div>
+        <div><b class="p" style="--i: 1">SELF</b><span>A row and its parent in the same table</span></div>
+      </div>
+      <p class="sq-remember">Remember: INNER = both. LEFT = all left. FULL = everyone. CROSS = every pair.</p>
+
+      <!-- ================= MISTAKES ================= -->
+
+      <h2 id="mistakes">Common SQL Interview Mistakes</h2>
+      <ul>
+        <li><b>Using <code>= NULL</code>.</b> It never matches. Use <code>IS NULL</code> (<a href="#q21">question 21</a>).</li>
+        <li><b>Putting COUNT or AVG in WHERE.</b> WHERE runs before grouping. Use HAVING (<a href="#q7">question 7</a>).</li>
+        <li><b>Selecting a column that isn't grouped.</b> Every SELECT column must be in GROUP BY or inside an aggregate (<a href="#q18">question 18</a>).</li>
+        <li><b>LIMIT without ORDER BY.</b> You get no guaranteed order, so "top 3" means nothing (<a href="#q13">question 13</a>).</li>
+        <li><b>Filtering the right table in WHERE after a LEFT JOIN.</b> It quietly becomes an INNER JOIN (<a href="#j-where-on">see here</a>).</li>
+        <li><b>UPDATE or DELETE without WHERE.</b> It changes every row (<a href="#q15">question 15</a>).</li>
+        <li><b>Mixing up RANK and DENSE_RANK on ties.</b> RANK leaves gaps, DENSE_RANK doesn't (<a href="#q34">question 34</a>).</li>
+        <li><b>Forgetting that syntax differs.</b> LIMIT vs TOP, no FULL OUTER JOIN in MySQL. Say which database you're using.</li>
+      </ul>
+      <p>
+        Interview tip: when you answer, think out loud. Say the definition,
+        draw a tiny table, and show the result. Interviewers care more about
+        how you reason than about perfect syntax.
+      </p>
+
+      <!-- ================= QUIZ ================= -->
+
+      <h2 id="quiz">Quick Quiz</h2>
+      <p>Pick an answer for each question. Your score updates at the bottom.</p>
+
+      <div class="sq-quiz">
+        <div class="sq-q">
+          <p>1. Which part of a query runs first?</p>
+          <input type="radio" name="q1" id="q1a" class="no" /><label for="q1a">SELECT</label>
+          <input type="radio" name="q1" id="q1b" class="ok" /><label for="q1b">FROM</label>
+          <input type="radio" name="q1" id="q1c" class="no" /><label for="q1c">WHERE</label>
+          <p class="sq-why">FROM runs first: the database needs a table before it can do anything.</p>
+        </div>
+        <div class="sq-q">
+          <p>2. You want departments with more than 2 people. Which do you use?</p>
+          <input type="radio" name="q2" id="q2a" class="no" /><label for="q2a">WHERE COUNT(*) &gt; 2</label>
+          <input type="radio" name="q2" id="q2b" class="ok" /><label for="q2b">HAVING COUNT(*) &gt; 2</label>
+          <input type="radio" name="q2" id="q2c" class="no" /><label for="q2c">ORDER BY COUNT(*)</label>
+          <p class="sq-why">Counting happens after grouping, so you filter groups with HAVING.</p>
+        </div>
+        <div class="sq-q">
+          <p>3. Which JOIN returns only matching rows?</p>
+          <input type="radio" name="q3" id="q3a" class="no" /><label for="q3a">LEFT JOIN</label>
+          <input type="radio" name="q3" id="q3b" class="ok" /><label for="q3b">INNER JOIN</label>
+          <input type="radio" name="q3" id="q3c" class="no" /><label for="q3c">FULL OUTER JOIN</label>
+          <p class="sq-why">INNER keeps only rows found in both tables.</p>
+        </div>
+        <div class="sq-q">
+          <p>4. How do you find rows where phone is missing?</p>
+          <input type="radio" name="q4" id="q4a" class="no" /><label for="q4a">WHERE phone = NULL</label>
+          <input type="radio" name="q4" id="q4b" class="no" /><label for="q4b">WHERE phone = ''</label>
+          <input type="radio" name="q4" id="q4c" class="ok" /><label for="q4c">WHERE phone IS NULL</label>
+          <p class="sq-why">Anything = NULL is UNKNOWN, never TRUE. Always use IS NULL.</p>
+        </div>
+        <div class="sq-q">
+          <p>5. Which removes all rows but keeps the table?</p>
+          <input type="radio" name="q5" id="q5a" class="ok" /><label for="q5a">TRUNCATE</label>
+          <input type="radio" name="q5" id="q5b" class="no" /><label for="q5b">DROP</label>
+          <input type="radio" name="q5" id="q5c" class="no" /><label for="q5c">ALTER</label>
+          <p class="sq-why">TRUNCATE empties it. DROP throws the whole table away.</p>
+        </div>
+        <div class="sq-q">
+          <p>6. What does LIKE 'Ra%' match?</p>
+          <input type="radio" name="q6" id="q6a" class="ok" /><label for="q6a">Names starting with Ra</label>
+          <input type="radio" name="q6" id="q6b" class="no" /><label for="q6b">Names ending with Ra</label>
+          <input type="radio" name="q6" id="q6c" class="no" /><label for="q6c">Exactly "Ra"</label>
+          <p class="sq-why">% means "any letters after", so it's anything starting with Ra.</p>
+        </div>
+        <div class="sq-q">
+          <p>7. Scores 90, 85, 85, 80. What does RANK() give the last row?</p>
+          <input type="radio" name="q7" id="q7a" class="no" /><label for="q7a">3</label>
+          <input type="radio" name="q7" id="q7b" class="ok" /><label for="q7b">4</label>
+          <input type="radio" name="q7" id="q7c" class="no" /><label for="q7c">2</label>
+          <p class="sq-why">RANK leaves a gap after a tie: 1, 2, 2, 4. DENSE_RANK would give 3.</p>
+        </div>
+        <div class="sq-q">
+          <p>8. What does PARTITION BY do?</p>
+          <input type="radio" name="q8" id="q8a" class="no" /><label for="q8a">Deletes rows in groups</label>
+          <input type="radio" name="q8" id="q8b" class="ok" /><label for="q8b">Restarts a window calculation for each group</label>
+          <input type="radio" name="q8" id="q8c" class="no" /><label for="q8c">Splits a table into two tables</label>
+          <p class="sq-why">Like GROUP BY for window functions, but every row stays.</p>
+        </div>
+        <div class="sq-q">
+          <p>9. A crash happens before COMMIT. What happens?</p>
+          <input type="radio" name="q9" id="q9a" class="no" /><label for="q9a">Half the changes stay saved</label>
+          <input type="radio" name="q9" id="q9b" class="ok" /><label for="q9b">Everything is rolled back</label>
+          <input type="radio" name="q9" id="q9c" class="no" /><label for="q9c">The table gets deleted</label>
+          <p class="sq-why">Atomic: all or nothing. Uncommitted changes are undone.</p>
+        </div>
+        <div class="sq-q">
+          <p>10. Which normal form removes transitive dependency?</p>
+          <input type="radio" name="q10" id="q10a" class="no" /><label for="q10a">1NF</label>
+          <input type="radio" name="q10" id="q10b" class="no" /><label for="q10b">2NF</label>
+          <input type="radio" name="q10" id="q10c" class="ok" /><label for="q10c">3NF</label>
+          <p class="sq-why">3NF breaks chains like Student_ID → Dept_ID → Dept_Name.</p>
+        </div>
+        <p class="sq-score"></p>
+      </div>
+
+      <h2 id="remember">Remember It Like This</h2>
+      <table>
+        <tr><th>Topic</th><th>One line</th></tr>
+        <tr><td>Run order</td><td>Find Water, Get Hot Soup, Or Leave</td></tr>
+        <tr><td>WHERE vs HAVING</td><td>Rows at the door vs groups after sorting</td></tr>
+        <tr><td>DISTINCT</td><td>No repeats</td></tr>
+        <tr><td>ORDER BY + LIMIT</td><td>Top N</td></tr>
+        <tr><td>GROUP BY</td><td>Baskets, one row per basket</td></tr>
+        <tr><td>COUNT(*) vs COUNT(col)</td><td>Rows vs non-NULL values</td></tr>
+        <tr><td>LIKE</td><td>% = many letters, _ = one</td></tr>
+        <tr><td>NULL</td><td>Unknown, use IS NULL</td></tr>
+        <tr><td>INNER / LEFT / RIGHT / FULL</td><td>Both / all left / all right / everyone</td></tr>
+        <tr><td>UNION vs UNION ALL</td><td>No repeats vs keep all</td></tr>
+        <tr><td>Subquery</td><td>A question inside a question</td></tr>
+        <tr><td>CASE WHEN</td><td>If / else in SQL</td></tr>
+        <tr><td>DELETE / TRUNCATE / DROP</td><td>Erase lines / empty / throw away</td></tr>
+        <tr><td>CTE</td><td>A named subquery</td></tr>
+        <tr><td>Window function</td><td>Calculate, don't squash</td></tr>
+        <tr><td>PARTITION BY</td><td>Restart the count per group</td></tr>
+        <tr><td>Index</td><td>A book's index page</td></tr>
+        <tr><td>Normalization</td><td>The key, the whole key, nothing but the key</td></tr>
+        <tr><td>Transaction</td><td>All or nothing</td></tr>
+      </table>
+
+      <p>
+        <b>My advice:</b> master Level 1 first, then JOINs and GROUP BY. Most
+        interviews spend the most time there. Understand the small examples
+        instead of memorizing long definitions; you'll usually be asked to
+        explain with a table anyway.
+      </p>
+
+      <div class="author">
+        <p><b>Rezwan Hossain</b></p>
+        <p>Full-stack developer in Dhaka. I write short notes on things I'm learning.</p>
+      </div>
+
+      <p><a href="index.html">← all posts</a></p>
+    </article>
+  </body>
+</html>
