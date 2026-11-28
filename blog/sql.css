@@ -2008,3 +2008,26 @@ html {
   letter-spacing: 0;
   text-transform: none;
 }
+
+
+/* ---------- short answer (first line of every question) ---------- */
+
+.post .sq-short {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bright);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--bright);
+}
+
+.post .sq-short::before {
+  content: "Short answer";
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
